@@ -1,0 +1,51 @@
+{
+  "approvals": [
+    {
+      "approvalId": "approval-001",
+      "taskId": "hq-next-001",
+      "title": "确认首个正式开发任务",
+      "owner": "MCTMilk",
+      "priority": "高",
+      "reason": "系统已具备可执行流程，需要真实业务任务进入运行。",
+      "status": "已批准",
+      "decidedAt": "2026-04-15 08:48:18"
+    },
+    {
+      "approvalId": "approval-002",
+      "taskId": "hq-next-002",
+      "title": "确认 OpenClaw / Hermes 的正式接入方式",
+      "owner": "MCTMilk",
+      "priority": "中",
+      "reason": "Hub 已准备好统一接口，等待确定是直连 HTTP 还是经网关转发。",
+      "decisionType": "exclusive-choice",
+      "options": [
+        {
+          "key": "direct-http",
+          "label": "直连 HTTP",
+          "note": "由 Hub 直接调用 OpenClaw / Hermes 的 HTTP 接口，路径最短、实现最快。"
+        },
+        {
+          "key": "gateway-forward",
+          "label": "网关转发",
+          "note": "统一走 Hub 网关转发，便于鉴权、审计和后续扩展。"
+        }
+      ],
+      "status": "已批准",
+      "decidedAt": "2026-04-15 08:48:11",
+      "selectedOption": "gateway-forward",
+      "selectedOptionLabel": "网关转发",
+      "decisionNote": "统一走 Hub 网关转发，便于鉴权、审计和后续扩展。"
+    },
+    {
+      "approvalId": "approval-1776161286256",
+      "taskId": "draft-1776161286256",
+      "title": "确认推进：落地自动任务路由调度器",
+      "owner": "MCTMilk",
+      "priority": "P0",
+      "reason": "让系统按 routing-map 自动拆解任务并推进 research、implementation、review、approval 的完整链路。",
+      "status": "已批准",
+      "createdAt": "2026-04-14 18:08:06",
+      "decidedAt": "2026-04-14 18:28:51"
+    }
+  ]
+}

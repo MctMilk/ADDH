@@ -1,0 +1,25 @@
+{
+  "taskId": "task-001",
+  "title": "这里写任务标题",
+  "goal": "这里用一句话写清楚你想达成什么结果",
+  "priority": "P1",
+  "owner": "人类项目经理",
+  "dueHint": "可选：例如 本周内 / 明天下午前 / 无硬截止",
+  "acceptanceCriteria": [
+    "结果 1：你希望最终看到什么",
+    "结果 2：什么算完成",
+    "结果 3：有什么必须满足的条件"
+  ],
+  "constraints": [
+    "可选：不能影响旧系统",
+    "可选：只能用本地环境",
+    "可选：需要中文界面"
+  ],
+  "preferredAgents": [
+    "copilot-cli",
+    "claude-code",
+    "openclaw-research"
+  ],
+  "currentStage": "intake",
+  "approvalRequired": true
+}

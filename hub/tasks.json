@@ -1,0 +1,956 @@
+{
+  "tasks": [
+    {
+      "taskId": "hq-boot-001",
+      "title": "建立 AI 开发部指挥体系",
+      "goal": "为 MCTMilk 建立可视化指挥部、中心 Hub 和分层审核机制",
+      "priority": "P1",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "copilot-cli"
+      ],
+      "acceptanceCriteria": [
+        "有可打开的本地网页看板",
+        "有统一任务和消息结构",
+        "有审核门和审批机制"
+      ],
+      "humanReadableStatus": "已完成基础搭建，可继续接入真实外部 Agent。",
+      "lastUpdated": "2026-04-13 20:30"
+    },
+    {
+      "taskId": "hq-connect-openclaw-001",
+      "title": "接入绝味小龙虾（OpenClaw Research）",
+      "goal": "通过 Tailscale SSH 建立 Hub → 绝味小龙虾的直接调度通道，验证端到端消息往返。",
+      "priority": "P1",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "copilot-cli"
+      ],
+      "acceptanceCriteria": [
+        "SSH 直连 vm-0-7-ubuntu 成功",
+        "openclaw agent --json 收到有效 Agent 身份响应",
+        "dispatch-openclaw.ps1 跑通，中文正确显示"
+      ],
+      "humanReadableStatus": "已完成。绝味小龙虾 🦞 已通过 SSH Tailscale 正式接入 Hub，调度脚本已验证。",
+      "lastUpdated": "2026-04-13 23:55",
+      "verificationRuns": [
+        {
+          "taskId": "verify-001",
+          "status": "success",
+          "note": "首次调度成功，发现编码问题"
+        },
+        {
+          "taskId": "verify-002",
+          "status": "partial",
+          "note": "调试编码修复"
+        },
+        {
+          "taskId": "verify-003",
+          "status": "success",
+          "note": "完整端到端，中文正确：我叫绝味小龙虾 🦞..."
+        }
+      ]
+    },
+    {
+      "taskId": "hq-currency-converter-001",
+      "title": "多 Agent 协作：开发汇率计算器",
+      "goal": "绝味小龙虾调研实时汇率数据源，Copilot CLI 编码实现汇率计算器 Web 应用。",
+      "priority": "P1",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "copilot-cli",
+        "openclaw-research"
+      ],
+      "acceptanceCriteria": [
+        "绝味小龙虾完成 API 调研并给出推荐",
+        "汇率计算器可在浏览器本地运行",
+        "支持多种货币选择",
+        "点击【更新汇率】按钮从真实 API 获取最新汇率",
+        "JS 语法检查通过"
+      ],
+      "humanReadableStatus": "已完成。绝味小龙虾推荐 Frankfurter API（免费无需 key），Copilot CLI 完成编码与 bug 修复，支持 30 种货币实时汇率。",
+      "lastUpdated": "2026-04-13 23:40",
+      "deliverable": "apps/currency-converter/index.html",
+      "apiUsed": "https://api.frankfurter.app/latest",
+      "notes": "解决了 Windows→Linux SSH 特殊字符转义问题（双重 base64 编码方案），修复了 JS 混合引号 bug 和 TWD 不支持问题。"
+    },
+    {
+      "taskId": "hq-connect-yuntunxia-001",
+      "title": "接入云吞虾（OpenClaw Ops）",
+      "goal": "通过 Tailscale SSH 建立 Hub → 云吞虾的直接调度通道，验证端到端消息往返。",
+      "priority": "P1",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "copilot-cli"
+      ],
+      "acceptanceCriteria": [
+        "SSH root@100.90.39.63 使用 longxialongxia.pem 连接成功",
+        "openclaw agent --agent main --json 收到有效回复",
+        "dispatch-yuntunxia.ps1 跑通，中文正确显示，status=success"
+      ],
+      "humanReadableStatus": "已完成。云吞虾 🦐 通过 SSH Tailscale 接入，模型 doubao-seed-2.0-code，dispatch-yuntunxia.ps1 验证通过（status=success）。",
+      "lastUpdated": "2026-04-14 09:10",
+      "verificationRuns": [
+        {
+          "taskId": "connect-yuntunxia-001",
+          "status": "success-raw",
+          "note": "连通成功，JSON路径错误导致未提取reply"
+        },
+        {
+          "taskId": "connect-yuntunxia-002",
+          "status": "success-raw",
+          "note": "连通成功，修复路径后测试"
+        },
+        {
+          "taskId": "connect-yuntunxia-003",
+          "status": "success",
+          "note": "完整端到端，reply='你好！'，status=success"
+        }
+      ],
+      "sshKey": "CIDC-U-..._longxialongxia.pem",
+      "agentId": "main",
+      "model": "doubao-seed-2.0-code (volc-plan)"
+    },
+    {
+      "taskId": "hq-connect-hermes-001",
+      "title": "接入 Hermes Agent",
+      "goal": "通过 SSH + docker exec 建立 Hub → Hermes 的调度通道。",
+      "priority": "P1",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "copilot-cli"
+      ],
+      "acceptanceCriteria": [
+        "docker exec hermes-gateway python3 cli.py -q 返回有效回复",
+        "dispatch-hermes.ps1 跑通"
+      ],
+      "humanReadableStatus": "已完成。Hermes 使用 MiniMax-M2.7 (api.minimaxi.com) 正常响应，dispatch-hermes.ps1 就绪。",
+      "lastUpdated": "2026-04-14 09:45",
+      "fixApplied": "端点从 zhenze-huhehaote.cmecloud.cn 换为 api.minimaxi.com，API Key 更换为有余额的 key，模型设为 MiniMax-M2.7"
+    },
+    {
+      "taskId": "hub-writeback-live-001",
+      "title": "验证自动回写。请只回复：Hub writeback OK。",
+      "goal": "任务：验证自动回写。请只回复：Hub writeback OK。",
+      "priority": "P2",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "openclaw-ops"
+      ],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "已完成。云吞 🦐（OpenClaw Ops） 已完成任务：验证自动回写。请只回复：Hub writeback OK。",
+      "lastUpdated": "2026-04-14 12:45:32",
+      "createdBy": "dispatch-auto-writeback",
+      "executionHistory": [
+        {
+          "timestamp": "2026-04-14 12:44:51",
+          "action": "start",
+          "agent": "openclaw-ops",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-14 12:45:32",
+          "action": "finish",
+          "agent": "openclaw-ops",
+          "status": "success",
+          "summary": "Hub writeback OK",
+          "error": ""
+        }
+      ],
+      "lastAgent": "openclaw-ops",
+      "lastStatus": "success",
+      "dispatchMessage": "任务：验证自动回写。请只回复：Hub writeback OK。",
+      "startedAt": "2026-04-14 12:44:51",
+      "completedAt": "2026-04-14 12:45:32",
+      "latestSummary": "Hub writeback OK"
+    },
+    {
+      "taskId": "hub-writeback-timeout-001",
+      "title": "验证错误回写。请回复：This should timeout.",
+      "goal": "任务：验证错误回写。请回复：This should timeout.",
+      "priority": "P2",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "openclaw-ops"
+      ],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "已完成。云吞 🦐（OpenClaw Ops） 已完成任务：验证错误恢复。请只回复：Recovered OK。",
+      "lastUpdated": "2026-04-14 12:52:33",
+      "createdBy": "dispatch-auto-writeback",
+      "executionHistory": [
+        {
+          "timestamp": "2026-04-14 12:50:12",
+          "action": "start",
+          "agent": "openclaw-ops",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-14 12:50:51",
+          "action": "finish",
+          "agent": "openclaw-ops",
+          "status": "success",
+          "summary": "This should timeout.",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-14 12:51:56",
+          "action": "finish",
+          "agent": "openclaw-ops",
+          "status": "error",
+          "summary": "Simulated timeout for writeback verification",
+          "error": "Simulated timeout for writeback verification"
+        },
+        {
+          "timestamp": "2026-04-14 12:51:57",
+          "action": "start",
+          "agent": "openclaw-ops",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-14 12:52:33",
+          "action": "finish",
+          "agent": "openclaw-ops",
+          "status": "success",
+          "summary": "Recovered OK",
+          "error": ""
+        }
+      ],
+      "lastAgent": "openclaw-ops",
+      "lastStatus": "success",
+      "dispatchMessage": "任务：验证错误恢复。请只回复：Recovered OK。",
+      "startedAt": "2026-04-14 12:51:57",
+      "latestSummary": "Recovered OK",
+      "completedAt": "2026-04-14 12:52:33"
+    },
+    {
+      "taskId": "draft-1776161001197",
+      "title": "统一单一状态源",
+      "goal": "把 tasks、approvals、audit-log、state 的职责重新收束，避免看板与真实执行状态分叉。",
+      "priority": "P0",
+      "owner": "MCTMilk",
+      "currentStage": "queued",
+      "assignedAgents": [],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "已创建任务草案，等待指派与执行。",
+      "lastUpdated": "2026-04-14 18:03:21",
+      "createdBy": "cockpit-action",
+      "source": "roadmap"
+    },
+    {
+      "taskId": "addh-disk-001",
+      "title": "Analyze disk usage on host. Safely free space w…",
+      "goal": "Analyze disk usage on host. Safely free space without touching system-critical data. Focus on package caches, temp files, old logs, and unused artifacts. Report before/after disk …",
+      "priority": "P2",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "openclaw-research"
+      ],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "绝味 🦞（OpenClaw Research） 完成：JSON response",
+      "lastUpdated": "2026-04-15 08:01:41",
+      "createdBy": "dispatch-auto-writeback",
+      "executionHistory": [
+        {
+          "timestamp": "2026-04-15 07:58:26",
+          "action": "start",
+          "agent": "openclaw-research",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 08:01:41",
+          "action": "finish",
+          "agent": "openclaw-research",
+          "status": "success",
+          "summary": "JSON response",
+          "error": ""
+        }
+      ],
+      "lastAgent": "openclaw-research",
+      "lastStatus": "success",
+      "dispatchMessage": "Analyze disk usage on host. Safely free space without touching system-critical data. Focus on package caches, temp files, old logs, and unused artifacts. Report before/after disk usage, biggest reclaimed paths, and exact cleanup actions. I…",
+      "startedAt": "2026-04-15 07:58:26",
+      "completedAt": "2026-04-15 08:01:41",
+      "latestSummary": "JSON response"
+    },
+    {
+      "taskId": "addh-disk-verify-001",
+      "title": "Summarize latest disk cleanup result in one com…",
+      "goal": "Summarize latest disk cleanup result in one compact line only. Include before, after, reclaimed space, and biggest skipped cleanup item.",
+      "priority": "P2",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "openclaw-research"
+      ],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "绝味 🦞（OpenClaw Research） 完成：磁盘清理：37G→36G，释放~1GB（清理了悬空镜像+apt/pip缓存）；最大跳项：ms-playwright浏览器缓存622MB（怕影响浏览器自动化）。",
+      "lastUpdated": "2026-04-15 08:03:21",
+      "createdBy": "dispatch-auto-writeback",
+      "executionHistory": [
+        {
+          "timestamp": "2026-04-15 08:02:54",
+          "action": "start",
+          "agent": "openclaw-research",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 08:03:21",
+          "action": "finish",
+          "agent": "openclaw-research",
+          "status": "success",
+          "summary": "磁盘清理：37G→36G，释放~1GB（清理了悬空镜像+apt/pip缓存）；最大跳项：ms-playwright浏览器缓存622MB（怕影响浏览器自动化）。",
+          "error": ""
+        }
+      ],
+      "lastAgent": "openclaw-research",
+      "lastStatus": "success",
+      "dispatchMessage": "Summarize latest disk cleanup result in one compact line only. Include before, after, reclaimed space, and biggest skipped cleanup item.",
+      "startedAt": "2026-04-15 08:02:54",
+      "completedAt": "2026-04-15 08:03:21",
+      "latestSummary": "磁盘清理：37G→36G，释放~1GB（清理了悬空镜像+apt/pip缓存）；最大跳项：ms-playwright浏览器缓存622MB（怕影响浏览器自动化）。"
+    },
+    {
+      "taskId": "verify-yuntun-doubao-001",
+      "title": "请只回复OK",
+      "goal": "回：OK",
+      "priority": "P2",
+      "owner": "MCTMilk",
+      "currentStage": "running",
+      "assignedAgents": [
+        "openclaw-ops"
+      ],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "云吞 🦐（OpenClaw Ops） 执行中：回：OK",
+      "lastUpdated": "2026-04-15 12:31:07",
+      "createdBy": "dispatch-auto-writeback",
+      "executionHistory": [
+        {
+          "timestamp": "2026-04-15 12:31:07",
+          "action": "start",
+          "agent": "openclaw-ops",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        }
+      ],
+      "lastAgent": "openclaw-ops",
+      "lastStatus": "running",
+      "dispatchMessage": "回：OK",
+      "startedAt": "2026-04-15 12:31:07"
+    },
+    {
+      "taskId": "verify-yuntun-doubao-002",
+      "title": "请只回复OK",
+      "goal": "回：OK",
+      "priority": "P2",
+      "owner": "MCTMilk",
+      "currentStage": "running",
+      "assignedAgents": [
+        "openclaw-ops"
+      ],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "云吞 🦐（OpenClaw Ops） 执行中：回：OK",
+      "lastUpdated": "2026-04-15 12:39:47",
+      "createdBy": "dispatch-auto-writeback",
+      "executionHistory": [
+        {
+          "timestamp": "2026-04-15 12:39:47",
+          "action": "start",
+          "agent": "openclaw-ops",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        }
+      ],
+      "lastAgent": "openclaw-ops",
+      "lastStatus": "running",
+      "dispatchMessage": "回：OK",
+      "startedAt": "2026-04-15 12:39:47"
+    },
+    {
+      "taskId": "passport-demo-debug-001",
+      "title": "四 Agent 通关文牒协作",
+      "goal": "启动四 Agent 通关文牒协作",
+      "priority": "P2",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "copilot-cli",
+        "claude-code",
+        "openclaw-research",
+        "openclaw-ops",
+        "hermes-agent",
+        "vscode"
+      ],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "vsc 💻（VS Code） 完成：通关文牒已送达 vsc",
+      "lastUpdated": "2026-04-15 13:32:19",
+      "createdBy": "dispatch-auto-writeback",
+      "executionHistory": [
+        {
+          "timestamp": "2026-04-15 13:29:41",
+          "action": "start",
+          "agent": "copilot-cli",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:29:42",
+          "action": "finish",
+          "agent": "copilot-cli",
+          "status": "success",
+          "summary": "发起通关文牒协作并负责总收口。",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:29:42",
+          "action": "start",
+          "agent": "claude-code",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:30:10",
+          "action": "finish",
+          "agent": "claude-code",
+          "status": "success",
+          "summary": "鏈湴瀹炵幇锛屾垜鏉ヨ礋璐?",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:30:11",
+          "action": "start",
+          "agent": "openclaw-research",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:30:21",
+          "action": "finish",
+          "agent": "openclaw-research",
+          "status": "success-raw",
+          "summary": "ssh: connect to host 100.67.156.27 port 22: Connection timed out",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:30:22",
+          "action": "start",
+          "agent": "openclaw-ops",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:30:28",
+          "action": "finish",
+          "agent": "openclaw-ops",
+          "status": "success-raw",
+          "summary": "Gateway agent failed; falling back to embedded: Error: Unknown agent id \"passport-demo\". Use \"openclaw agents list\" to see configured agents. Error: Unknown agent id \"passport-dem…",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:30:28",
+          "action": "start",
+          "agent": "hermes-agent",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:32:15",
+          "action": "finish",
+          "agent": "hermes-agent",
+          "status": "success",
+          "summary": "│ Profile: custom │ │ 29 tools · 71 skills · /help for commands │ ╰─────────────────────────────────────",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:32:17",
+          "action": "start",
+          "agent": "vscode",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:32:19",
+          "action": "finish",
+          "agent": "vscode",
+          "status": "success",
+          "summary": "通关文牒已送达 vsc",
+          "error": ""
+        }
+      ],
+      "lastAgent": "vscode",
+      "lastStatus": "success",
+      "dispatchMessage": "接收已完成的通关文牒",
+      "startedAt": "2026-04-15 13:32:17",
+      "latestSummary": "通关文牒已送达 vsc",
+      "completedAt": "2026-04-15 13:32:19"
+    },
+    {
+      "taskId": "demo-juewei-short-001",
+      "title": "请只回复一句中文，不超过12字：我负责研究补充。",
+      "goal": "回：一句中文，不超过12字：我负责研究补充。",
+      "priority": "P2",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "openclaw-research"
+      ],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "绝味 🦞（OpenClaw Research） 完成：我负责研究补充。",
+      "lastUpdated": "2026-04-15 13:34:01",
+      "createdBy": "dispatch-auto-writeback",
+      "executionHistory": [
+        {
+          "timestamp": "2026-04-15 13:33:29",
+          "action": "start",
+          "agent": "openclaw-research",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:34:01",
+          "action": "finish",
+          "agent": "openclaw-research",
+          "status": "success",
+          "summary": "我负责研究补充。",
+          "error": ""
+        }
+      ],
+      "lastAgent": "openclaw-research",
+      "lastStatus": "success",
+      "dispatchMessage": "回：一句中文，不超过12字：我负责研究补充。",
+      "startedAt": "2026-04-15 13:33:29",
+      "completedAt": "2026-04-15 13:34:01",
+      "latestSummary": "我负责研究补充。"
+    },
+    {
+      "taskId": "demo-yuntun-short-001",
+      "title": "请只回复一句中文，不超过12字：我负责执行落地。",
+      "goal": "回：一句中文，不超过12字：我负责执行落地。",
+      "priority": "P2",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "openclaw-ops"
+      ],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "云吞 🦐（OpenClaw Ops） 完成：Gateway agent failed; falling back to embedded: Error: Unknown agent id \"passport-demo\"…",
+      "lastUpdated": "2026-04-15 13:33:36",
+      "createdBy": "dispatch-auto-writeback",
+      "executionHistory": [
+        {
+          "timestamp": "2026-04-15 13:33:29",
+          "action": "start",
+          "agent": "openclaw-ops",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:33:36",
+          "action": "finish",
+          "agent": "openclaw-ops",
+          "status": "success-raw",
+          "summary": "Gateway agent failed; falling back to embedded: Error: Unknown agent id \"passport-demo\". Use \"openclaw agents list\" to see configured agents. Error: Unknown agent id \"passport-dem…",
+          "error": ""
+        }
+      ],
+      "lastAgent": "openclaw-ops",
+      "lastStatus": "success-raw",
+      "dispatchMessage": "回：一句中文，不超过12字：我负责执行落地。",
+      "startedAt": "2026-04-15 13:33:29",
+      "completedAt": "2026-04-15 13:33:36",
+      "latestSummary": "Gateway agent failed; falling back to embedded: Error: Unknown agent id \"passport-demo\". Use \"openclaw agents list\" to see configured agents. Error: Unknown agent id \"passport-demo\". Use \"openclaw age"
+    },
+    {
+      "taskId": "demo-heima-short-001",
+      "title": "请只回复一句中文，不超过12字：我负责编排交付。",
+      "goal": "回：一句中文，不超过12字：我负责编排交付。",
+      "priority": "P2",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "hermes-agent"
+      ],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "黑马 🐎（Hermes Agent） 完成：│ productivity: google-workspace, linear, │ │ nano-pdf, notion, ocr... │ │ re",
+      "lastUpdated": "2026-04-15 13:33:48",
+      "createdBy": "dispatch-auto-writeback",
+      "executionHistory": [
+        {
+          "timestamp": "2026-04-15 13:33:29",
+          "action": "start",
+          "agent": "hermes-agent",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:33:48",
+          "action": "finish",
+          "agent": "hermes-agent",
+          "status": "success",
+          "summary": "│ productivity: google-workspace, linear, │ │ nano-pdf, notion, ocr... │ │ re",
+          "error": ""
+        }
+      ],
+      "lastAgent": "hermes-agent",
+      "lastStatus": "success",
+      "dispatchMessage": "回：一句中文，不超过12字：我负责编排交付。",
+      "startedAt": "2026-04-15 13:33:29",
+      "completedAt": "2026-04-15 13:33:48",
+      "latestSummary": "│ productivity: google-workspace, linear, │ │ nano-pdf, notion, ocr... │ │ re"
+    },
+    {
+      "taskId": "demo-heima-fixed-001",
+      "title": "请只输出这句话：我负责编排交付。",
+      "goal": "请只输出这句话：我负责编排交付。",
+      "priority": "P2",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "hermes-agent"
+      ],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "黑马 🐎（Hermes Agent） 完成：│ productivity: google-workspace, linear, │ │ nano-pdf, notion, ocr... │ │ re",
+      "lastUpdated": "2026-04-15 13:34:54",
+      "createdBy": "dispatch-auto-writeback",
+      "executionHistory": [
+        {
+          "timestamp": "2026-04-15 13:34:36",
+          "action": "start",
+          "agent": "hermes-agent",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:34:54",
+          "action": "finish",
+          "agent": "hermes-agent",
+          "status": "success",
+          "summary": "│ productivity: google-workspace, linear, │ │ nano-pdf, notion, ocr... │ │ re",
+          "error": ""
+        }
+      ],
+      "lastAgent": "hermes-agent",
+      "lastStatus": "success",
+      "dispatchMessage": "请只输出这句话：我负责编排交付。",
+      "startedAt": "2026-04-15 13:34:36",
+      "completedAt": "2026-04-15 13:34:54",
+      "latestSummary": "│ productivity: google-workspace, linear, │ │ nano-pdf, notion, ocr... │ │ re"
+    },
+    {
+      "taskId": "demo-yuntun-fixed-001",
+      "title": "请只输出这句话：我负责执行落地。",
+      "goal": "请只输出这句话：我负责执行落地。",
+      "priority": "P2",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "openclaw-ops"
+      ],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "云吞 🦐（OpenClaw Ops） 完成：我负责执行落地。",
+      "lastUpdated": "2026-04-15 13:35:26",
+      "createdBy": "dispatch-auto-writeback",
+      "executionHistory": [
+        {
+          "timestamp": "2026-04-15 13:34:36",
+          "action": "start",
+          "agent": "openclaw-ops",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:35:26",
+          "action": "finish",
+          "agent": "openclaw-ops",
+          "status": "success",
+          "summary": "我负责执行落地。",
+          "error": ""
+        }
+      ],
+      "lastAgent": "openclaw-ops",
+      "lastStatus": "success",
+      "dispatchMessage": "请只输出这句话：我负责执行落地。",
+      "startedAt": "2026-04-15 13:34:36",
+      "completedAt": "2026-04-15 13:35:26",
+      "latestSummary": "我负责执行落地。"
+    },
+    {
+      "taskId": "passport-demo-debug-002",
+      "title": "四 Agent 通关文牒协作",
+      "goal": "启动四 Agent 通关文牒协作",
+      "priority": "P2",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "copilot-cli",
+        "claude-code",
+        "openclaw-research",
+        "openclaw-ops",
+        "hermes-agent",
+        "vscode"
+      ],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "vsc 💻（VS Code） 完成：通关文牒已送达 vsc",
+      "lastUpdated": "2026-04-15 13:39:38",
+      "createdBy": "dispatch-auto-writeback",
+      "executionHistory": [
+        {
+          "timestamp": "2026-04-15 13:37:50",
+          "action": "start",
+          "agent": "copilot-cli",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:37:50",
+          "action": "finish",
+          "agent": "copilot-cli",
+          "status": "success",
+          "summary": "发起通关文牒协作并负责总收口。",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:37:51",
+          "action": "start",
+          "agent": "claude-code",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:38:11",
+          "action": "finish",
+          "agent": "claude-code",
+          "status": "success",
+          "summary": "这句话是：**\"只告诉我这句话的含义。\"**",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:38:12",
+          "action": "start",
+          "agent": "openclaw-research",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:38:38",
+          "action": "finish",
+          "agent": "openclaw-research",
+          "status": "success",
+          "summary": "我负责研究补充。",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:38:39",
+          "action": "start",
+          "agent": "openclaw-ops",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:39:16",
+          "action": "finish",
+          "agent": "openclaw-ops",
+          "status": "success",
+          "summary": "我负责执行落地。",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:39:17",
+          "action": "start",
+          "agent": "hermes-agent",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:39:38",
+          "action": "finish",
+          "agent": "hermes-agent",
+          "status": "success",
+          "summary": "│ productivity: google-workspace, linear, │ │ nano-pdf, notion, ocr... │ │ re",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:39:38",
+          "action": "start",
+          "agent": "vscode",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:39:38",
+          "action": "finish",
+          "agent": "vscode",
+          "status": "success",
+          "summary": "通关文牒已送达 vsc",
+          "error": ""
+        }
+      ],
+      "lastAgent": "vscode",
+      "lastStatus": "success",
+      "dispatchMessage": "接收已完成的通关文牒",
+      "startedAt": "2026-04-15 13:39:38",
+      "latestSummary": "通关文牒已送达 vsc",
+      "completedAt": "2026-04-15 13:39:38"
+    },
+    {
+      "taskId": "passport-demo-final-001",
+      "title": "四 Agent 通关文牒协作",
+      "goal": "启动四 Agent 通关文牒协作",
+      "priority": "P2",
+      "owner": "MCTMilk",
+      "currentStage": "done",
+      "assignedAgents": [
+        "copilot-cli",
+        "claude-code",
+        "openclaw-research",
+        "openclaw-ops",
+        "hermes-agent",
+        "vscode"
+      ],
+      "acceptanceCriteria": [],
+      "humanReadableStatus": "vsc 💻（VS Code） 完成：通关文牒已送达 vsc",
+      "lastUpdated": "2026-04-15 13:45:01",
+      "createdBy": "dispatch-auto-writeback",
+      "executionHistory": [
+        {
+          "timestamp": "2026-04-15 13:43:05",
+          "action": "start",
+          "agent": "copilot-cli",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:43:06",
+          "action": "finish",
+          "agent": "copilot-cli",
+          "status": "success",
+          "summary": "发起通关文牒协作并负责总收口。",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:43:07",
+          "action": "start",
+          "agent": "claude-code",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:43:25",
+          "action": "finish",
+          "agent": "claude-code",
+          "status": "success",
+          "summary": "我负责本地实现。",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:43:28",
+          "action": "start",
+          "agent": "openclaw-research",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:43:57",
+          "action": "finish",
+          "agent": "openclaw-research",
+          "status": "success",
+          "summary": "我负责研究补充。",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:43:57",
+          "action": "start",
+          "agent": "openclaw-ops",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:44:33",
+          "action": "finish",
+          "agent": "openclaw-ops",
+          "status": "success",
+          "summary": "我负责执行落地。",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:44:34",
+          "action": "start",
+          "agent": "hermes-agent",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:45:00",
+          "action": "finish",
+          "agent": "hermes-agent",
+          "status": "success",
+          "summary": "│ productivity: google-workspace, linear, │ │ nano-pdf, notion, ocr... │ │ re",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:45:00",
+          "action": "start",
+          "agent": "vscode",
+          "status": "running",
+          "summary": "",
+          "error": ""
+        },
+        {
+          "timestamp": "2026-04-15 13:45:01",
+          "action": "finish",
+          "agent": "vscode",
+          "status": "success",
+          "summary": "通关文牒已送达 vsc",
+          "error": ""
+        }
+      ],
+      "lastAgent": "vscode",
+      "lastStatus": "success",
+      "dispatchMessage": "接收已完成的通关文牒",
+      "startedAt": "2026-04-15 13:45:00",
+      "latestSummary": "通关文牒已送达 vsc",
+      "completedAt": "2026-04-15 13:45:01"
+    }
+  ]
+}

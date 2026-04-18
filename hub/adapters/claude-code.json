@@ -1,0 +1,29 @@
+{
+  "agentId": "claude-code",
+  "enabled": true,
+  "transport": "local-cli",
+  "command": "claude",
+  "workingDirectory": "C:\\Users\\Milk",
+  "dispatchMode": "hub-envelope",
+  "commandConfirmed": true,
+  "inputEnvelopePath": "C:\\Users\\Milk\\ai-dev-hq\\hub\\runtime\\claude-code-task.sample.json",
+  "outputEnvelopePath": "C:\\Users\\Milk\\ai-dev-hq\\hub\\runtime\\claude-code-result.sample.json",
+  "expectedTaskTypes": [
+    "implementation-task",
+    "fix-request",
+    "refactor-request"
+  ],
+  "requiredReturnFields": [
+    "taskId",
+    "stage",
+    "summary",
+    "changedAssets",
+    "openRisks",
+    "needsApproval",
+    "nextSuggestedStage"
+  ],
+  "notes": [
+    "Confirmed local command: claude",
+    "Next real-world step is to set the target project working directory for the first task."
+  ]
+}

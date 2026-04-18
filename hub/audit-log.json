@@ -1,0 +1,1129 @@
+{
+  "logs": [
+    {
+      "timestamp": "2026-04-14 06:12:27",
+      "action": "dispatch",
+      "agent": "openclaw-research (绝味小龙虾)",
+      "status": "success-raw",
+      "message": "请用一句话描述你目前能做什么（不超过60字）",
+      "taskId": "verify-001",
+      "summary": "JSON response"
+    },
+    {
+      "action": "dispatch",
+      "agent": "openclaw-research (绝味小龙虾)",
+      "taskId": "verify-002",
+      "message": "用一句话说说你叫什么、能做什么。",
+      "summary": "{\n  \"runId\": \"d4844f2c-69c0-4a1f-b157-5e1262edc0cd\",\n  \"status\": \"ok\",\n  \"summary\": \"completed\",\n  \"result\": {\n    \"payloads\": [\n      {\n        \"text\": \"鎴戞槸**缁濆懗灏忛緳铏?* 馃锛岃兘甯綘杩愮淮鏈嶅姟鍣ㄣ€佹暣鐞嗚蹇嗐€佸洖绛旈棶棰",
+      "timestamp": "2026-04-14 06:16:27",
+      "status": "success-raw"
+    },
+    {
+      "status": "success",
+      "action": "dispatch",
+      "summary": "JSON response",
+      "message": "用一句话说说你叫什么、能做什么。",
+      "taskId": "verify-003",
+      "agent": "openclaw-research (绝味小龙虾)",
+      "timestamp": "2026-04-14 06:19:02"
+    },
+    {
+      "status": "success-raw",
+      "message": "任务：调研实时汇率数据源\n\n我们正在开发一个汇率计算器网页应用，需要你帮我调研可用的实时汇率 API。\n\n调研要求：\n1. 用 web_search 搜索\"free real-time exchange rate API 2024 2025\"、\"汇率 API 免费\"等关键词\n2. 重点筛选条件：\n   - 无需注册 或 免费注册即可使用（有免费额度即可）\n   - 支持常用货币（USD、CNY、EUR、JPY、GBP、HKD 等至少10种）\n   - 每日更新或更高频率\n   - 有简洁的 REST JSON 接口（HTTPS GET 即可获取汇率）\n3. 最终给我一个推荐清单，每个 API 包含：\n   - 名称 & 官网\n   - 示例请求 URL（能直接 fetch 的那种）\n   - 是否需要 API Key\n   - 免费额度\n   - 数据更新频率\n   - 你的推荐理由（优先考虑不需要 Key 或者超简单注册的）\n\n最重要：给我一个你最推荐的，说明为什么，并给出具体的示例 fetch URL。",
+      "summary": "bash: line 1: 官网: command not found",
+      "taskId": "currency-research-001",
+      "agent": "openclaw-research (绝味小龙虾)",
+      "action": "dispatch",
+      "timestamp": "2026-04-14 06:38:19"
+    },
+    {
+      "status": "success-raw",
+      "action": "dispatch",
+      "taskId": "currency-research-002",
+      "message": "请用web_search搜索免费实时汇率API，对比以下候选：frankfurter.app（无需key）、exchangerate-api.com（免费tier）、open.er-api.com（无需key）、fixer.io（需key）。针对每个给出：名称、示例GET URL、是否需要API Key、免费额度、更新频率。最后推荐一个最易集成的，给出完整fetch URL示例，用于网页直接调用。",
+      "timestamp": "2026-04-14 06:39:12",
+      "summary": "error: too many arguments for 'agent'. Expected 0 arguments but got 3.",
+      "agent": "openclaw-research (绝味小龙虾)"
+    },
+    {
+      "action": "dispatch",
+      "status": "success",
+      "timestamp": "2026-04-14 06:42:23",
+      "taskId": "encoding-test-001",
+      "message": "你好，这是编码测试。请回复OK。",
+      "summary": "JSON response",
+      "agent": "openclaw-research (绝味小龙虾)"
+    },
+    {
+      "summary": "JSON response",
+      "action": "dispatch",
+      "taskId": "currency-research-004",
+      "timestamp": "2026-04-14 06:43:11",
+      "status": "success",
+      "agent": "openclaw-research (绝味小龙虾)",
+      "message": "请用web_search搜索免费实时汇率API，调研并对比以下候选方案：frankfurter.app、exchangerate-api.com、open.er-api.com、fixer.io。针对每个给出名称、示例GET请求URL、是否需要API Key、免费额度限制、汇率更新频率。最后选出你最推荐的一个，给出理由和完整的fetch URL示例，要求无需API Key或注册即可直接从浏览器前端调用。"
+    },
+    {
+      "action": "dispatch",
+      "agent": "openclaw-research (绝味小龙虾)",
+      "summary": "Gateway agent failed; falling back to embedded: Error: Message (--message) is required\nError: Message (--message) is required",
+      "timestamp": "2026-04-14 06:51:06",
+      "message": "请用web_search搜索免费实时汇率API，调研并对比候选方案：frankfurter.app、exchangerate-api.com、open.er-api.com、fixer.io。给出每个的名称、示例GET请求URL、是否需要APIKey、免费额度、更新频率，最后推荐最易集成的一个并给出完整fetch URL示例。",
+      "taskId": "currency-research-005",
+      "status": "success-raw"
+    },
+    {
+      "taskId": "currency-research-final",
+      "message": "请用web_search搜索免费实时汇率API，调研并对比候选方案：frankfurter.app、exchangerate-api.com、open.er-api.com、fixer.io。给出每个的名称、示例GET请求URL、是否需要APIKey、免费额度、更新频率，最后推荐最易集成的一个（优先无需Key）并给出完整fetch URL示例，供网页前端直接调用。",
+      "timestamp": "2026-04-14 06:58:37",
+      "status": "success-raw",
+      "agent": "openclaw-research (绝味小龙虾)",
+      "summary": "{\n  \"runId\": \"72eee9cc-ed3c-4c8f-a488-be15848219ee\",\n  \"status\": \"ok\",\n  \"summary\": \"completed\",\n  \"result\": {\n    \"payloads\": [\n      {\n        \"text\": \"调研完成，以下是对比结果：\\n\\n---\\n\\n## 四家免费实时汇率 API 对比\\n\\n",
+      "action": "dispatch"
+    },
+    {
+      "action": "dispatch",
+      "message": "你好，云吞虾！连通测试。请简短告知你已收到，并说明你能处理哪类任务。",
+      "agent": "openclaw-ops (YunTunXia)",
+      "timestamp": "2026-04-14 08:58:55",
+      "summary": "[plugins] feishu_doc: Registered feishu_doc, feishu_app_scopes\n[plugins] feishu_chat: Registered feishu_chat tool\n[plugins] feishu_wiki: Registered feishu_wiki tool\n[plugins] feishu_drive: Registered ",
+      "taskId": "connect-yuntunxia-001",
+      "status": "success-raw"
+    },
+    {
+      "action": "dispatch",
+      "message": "简单测试：1+1等于几？",
+      "agent": "openclaw-ops (YunTunXia)",
+      "timestamp": "2026-04-14 09:00:51",
+      "summary": "[plugins] feishu_doc: Registered feishu_doc, feishu_app_scopes\n[plugins] feishu_chat: Registered feishu_chat tool\n[plugins] feishu_wiki: Registered feishu_wiki tool\n[plugins] feishu_drive: Registered ",
+      "taskId": "connect-yuntunxia-002",
+      "status": "success-raw"
+    },
+    {
+      "action": "dispatch",
+      "message": "回复：你好！",
+      "agent": "openclaw-ops (YunTunXia)",
+      "timestamp": "2026-04-14 09:03:13",
+      "summary": "你好！",
+      "taskId": "connect-yuntunxia-003",
+      "status": "success"
+    },
+    {
+      "timestamp": "2026-04-14 12:44:51",
+      "taskId": "hub-writeback-live-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "任务：验证自动回写。请只回复：Hub writeback OK。",
+      "summary": "验证自动回写。请只回复：Hub writeback OK。"
+    },
+    {
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "message": "任务：验证自动回写。请只回复：Hub writeback OK。",
+      "taskId": "hub-writeback-live-001",
+      "status": "success",
+      "summary": "Hub writeback OK",
+      "timestamp": "2026-04-14 12:45:32",
+      "action": "dispatch"
+    },
+    {
+      "timestamp": "2026-04-14 12:50:12",
+      "taskId": "hub-writeback-timeout-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "任务：验证错误回写。请回复：This should timeout.",
+      "summary": "验证错误回写。请回复：This should timeout."
+    },
+    {
+      "timestamp": "2026-04-14 12:50:51",
+      "taskId": "hub-writeback-timeout-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "任务：验证错误回写。请回复：This should timeout.",
+      "summary": "This should timeout."
+    },
+    {
+      "timestamp": "2026-04-14 12:51:56",
+      "taskId": "hub-writeback-timeout-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch",
+      "status": "error",
+      "message": "任务：验证错误回写。请回复：This should timeout.",
+      "summary": "Simulated timeout for writeback verification"
+    },
+    {
+      "timestamp": "2026-04-14 12:51:57",
+      "taskId": "hub-writeback-timeout-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "任务：验证错误恢复。请只回复：Recovered OK。",
+      "summary": "验证错误恢复。请只回复：Recovered OK。"
+    },
+    {
+      "timestamp": "2026-04-14 12:52:33",
+      "taskId": "hub-writeback-timeout-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "任务：验证错误恢复。请只回复：Recovered OK。",
+      "summary": "Recovered OK"
+    },
+    {
+      "timestamp": "2026-04-14 18:03:21",
+      "taskId": "draft-1776161001197",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "cockpit-action",
+      "status": "success",
+      "message": "roadmap:create-task",
+      "summary": "已创建任务草案：统一单一状态源"
+    },
+    {
+      "timestamp": "2026-04-14 18:08:06",
+      "taskId": "落地自动任务路由调度器",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "cockpit-action",
+      "status": "success",
+      "message": "roadmap:queue-approval",
+      "summary": "已加入待审批：落地自动任务路由调度器"
+    },
+    {
+      "timestamp": "2026-04-14 18:28:51",
+      "taskId": "draft-1776161286256",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "cockpit-action",
+      "status": "success",
+      "message": "approvals:approve",
+      "summary": "已批准：确认推进：落地自动任务路由调度器"
+    },
+    {
+      "timestamp": "2026-04-14 23:37:23",
+      "taskId": "msg-1776181043025-sjk4yd",
+      "agent": "绝味 Mailbox",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:Dashboard 看板",
+      "summary": "绝味 Mailbox -> Dashboard 看板：#mailbox 已入箱"
+    },
+    {
+      "timestamp": "2026-04-14 23:37:23",
+      "taskId": "msg-1776181043025-sjk4yd",
+      "agent": "Dashboard 看板",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:dashboard",
+      "summary": "Dashboard 看板 已签收离线消息：mailbox"
+    },
+    {
+      "timestamp": "2026-04-14 23:37:23",
+      "taskId": "msg-1776181043155-qjz06j",
+      "agent": "绝味 Mailbox",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:CoC 🤖（Copilot CLI）",
+      "summary": "绝味 Mailbox -> CoC 🤖（Copilot CLI）：#mailbox 已入箱"
+    },
+    {
+      "timestamp": "2026-04-14 23:37:23",
+      "taskId": "msg-1776181043155-qjz06j",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:copilot-cli",
+      "summary": "CoC 🤖（Copilot CLI） 已签收离线消息：mailbox"
+    },
+    {
+      "timestamp": "2026-04-15 07:58:26",
+      "taskId": "addh-disk-001",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "Analyze disk usage on host. Safely free space without touching system-critical data. Focus on package caches, temp files, old logs, and unused artifacts. Report before/after disk usage, biggest reclaimed paths, and exact cleanup actions. I…",
+      "summary": "Analyze disk usage on host. Safely free space w…"
+    },
+    {
+      "timestamp": "2026-04-15 08:01:41",
+      "taskId": "addh-disk-001",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "Analyze disk usage on host. Safely free space without touching system-critical data. Focus on package caches, temp files, old logs, and unused artifacts. Report before/after disk usage, biggest reclaimed paths, and exact cleanup actions. I…",
+      "summary": "JSON response"
+    },
+    {
+      "timestamp": "2026-04-15 08:02:54",
+      "taskId": "addh-disk-verify-001",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "Summarize latest disk cleanup result in one compact line only. Include before, after, reclaimed space, and biggest skipped cleanup item.",
+      "summary": "Summarize latest disk cleanup result in one com…"
+    },
+    {
+      "timestamp": "2026-04-15 08:03:21",
+      "taskId": "addh-disk-verify-001",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "Summarize latest disk cleanup result in one compact line only. Include before, after, reclaimed space, and biggest skipped cleanup item.",
+      "summary": "磁盘清理：37G→36G，释放~1GB（清理了悬空镜像+apt/pip缓存）；最大跳项：ms-playwright浏览器缓存622MB（怕影响浏览器自动化）。"
+    },
+    {
+      "timestamp": "2026-04-15 08:40:27",
+      "taskId": "msg-1776213627585-z5el4p",
+      "agent": "Dashboard 看板",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:CoC 🤖（Copilot CLI）",
+      "summary": "Dashboard 看板 -> CoC 🤖（Copilot CLI）：approval-approval-002 已入箱"
+    },
+    {
+      "timestamp": "2026-04-15 08:47:58",
+      "taskId": "msg-1776214078084-8dxmrg",
+      "agent": "CoC 🤖（CoC）",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:绝味 🦞（OpenClaw Research）",
+      "summary": "CoC 🤖（CoC） -> 绝味 🦞（OpenClaw Research）：minimax-anthropic-api 已入箱"
+    },
+    {
+      "timestamp": "2026-04-15 08:47:58",
+      "taskId": "msg-1776214078579-xonyob",
+      "agent": "CoC 🤖（CoC）",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:黑马 🐎（Hermes Agent）",
+      "summary": "CoC 🤖（CoC） -> 黑马 🐎（Hermes Agent）：minimax-anthropic-api 已入箱"
+    },
+    {
+      "timestamp": "2026-04-15 08:47:59",
+      "taskId": "msg-1776214079314-jnjo3u",
+      "agent": "CoC 🤖（CoC）",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:ClC 🐘（Claude Code）",
+      "summary": "CoC 🤖（CoC） -> ClC 🐘（Claude Code）：minimax-anthropic-api 已入箱"
+    },
+    {
+      "timestamp": "2026-04-15 08:48:11",
+      "taskId": "hq-next-002",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "cockpit-action",
+      "status": "success",
+      "message": "approvals:option-gateway-forward",
+      "summary": "已确认：确认 OpenClaw / Hermes 的正式接入方式 → 网关转发"
+    },
+    {
+      "timestamp": "2026-04-15 08:48:18",
+      "taskId": "hq-next-001",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "cockpit-action",
+      "status": "success",
+      "message": "approvals:approve",
+      "summary": "已批准：确认首个正式开发任务"
+    },
+    {
+      "timestamp": "2026-04-15 12:31:07",
+      "taskId": "verify-yuntun-doubao-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "回：OK",
+      "summary": "回：OK"
+    },
+    {
+      "timestamp": "2026-04-15 12:39:47",
+      "taskId": "verify-yuntun-doubao-002",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "回：OK",
+      "summary": "回：OK"
+    },
+    {
+      "timestamp": "2026-04-15 12:58:04",
+      "taskId": "msg-1776229084341-wfr8ez",
+      "agent": "CoC 🤖（CoC）",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:ClC 🐘（Claude Code）",
+      "summary": "CoC 🤖（CoC） -> ClC 🐘（Claude Code）：local-dashboard-integrity-001 已入箱"
+    },
+    {
+      "timestamp": "2026-04-15 13:29:41",
+      "taskId": "passport-demo-debug-001",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "启动四 Agent 通关文牒协作",
+      "summary": "四 Agent 通关文牒协作"
+    },
+    {
+      "timestamp": "2026-04-15 13:29:42",
+      "taskId": "passport-demo-debug-001",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "启动四 Agent 通关文牒协作",
+      "summary": "发起通关文牒协作并负责总收口。"
+    },
+    {
+      "timestamp": "2026-04-15 13:29:42",
+      "taskId": "passport-demo-debug-001",
+      "agent": "ClC 🐘（Claude Code）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "补写通关文牒中的本地实现一句",
+      "summary": "四 Agent 通关文牒协作"
+    },
+    {
+      "timestamp": "2026-04-15 13:30:10",
+      "taskId": "passport-demo-debug-001",
+      "agent": "ClC 🐘（Claude Code）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "补写通关文牒中的本地实现一句",
+      "summary": "鏈湴瀹炵幇锛屾垜鏉ヨ礋璐?"
+    },
+    {
+      "timestamp": "2026-04-15 13:30:11",
+      "taskId": "passport-demo-debug-001",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "你是绝味 🦞（OCRsch），在参与一个四 Agent 通关文牒协作。 现文牒如下： 通关文牒：四 Agent 协作演示 ID：passport-demo-debug-001 [CoC] 发起通关文牒协作并负责总收口。 [ClC] 鏈湴瀹炵幇锛屾垜鏉ヨ礋璐? 请只补一句中文，不超过18个字，体现你负责研究与资料支撑。 不要解释，不要 JSON，不要引号。",
+      "summary": "你是绝味 🦞（OCRsch），在参与一个四 Agent 通关文牒协作。"
+    },
+    {
+      "timestamp": "2026-04-15 13:30:21",
+      "taskId": "passport-demo-debug-001",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "dispatch",
+      "status": "success-raw",
+      "message": "你是绝味 🦞（OCRsch），在参与一个四 Agent 通关文牒协作。 现文牒如下： 通关文牒：四 Agent 协作演示 ID：passport-demo-debug-001 [CoC] 发起通关文牒协作并负责总收口。 [ClC] 鏈湴瀹炵幇锛屾垜鏉ヨ礋璐? 请只补一句中文，不超过18个字，体现你负责研究与资料支撑。 不要解释，不要 JSON，不要引号。",
+      "summary": "ssh: connect to host 100.67.156.27 port 22: Connection timed out"
+    },
+    {
+      "timestamp": "2026-04-15 13:30:22",
+      "taskId": "passport-demo-debug-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "你是云吞 🦐（OCOps），在参与一个四 Agent 通关文牒协作。 现文牒如下： 通关文牒：四 Agent 协作演示 ID：passport-demo-debug-001 [CoC] 发起通关文牒协作并负责总收口。 [ClC] 鏈湴瀹炵幇锛屾垜鏉ヨ礋璐? [绝味] ssh: connect to host 100. 请只补一句中文，不超过18个字，体现你负责执行与批处理落地。 不要解释，不要 JSON，不要引号。",
+      "summary": "你是云吞 🦐（OCOps），在参与一个四 Agent 通关文牒协作。"
+    },
+    {
+      "timestamp": "2026-04-15 13:30:28",
+      "taskId": "passport-demo-debug-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch",
+      "status": "success-raw",
+      "message": "你是云吞 🦐（OCOps），在参与一个四 Agent 通关文牒协作。 现文牒如下： 通关文牒：四 Agent 协作演示 ID：passport-demo-debug-001 [CoC] 发起通关文牒协作并负责总收口。 [ClC] 鏈湴瀹炵幇锛屾垜鏉ヨ礋璐? [绝味] ssh: connect to host 100. 请只补一句中文，不超过18个字，体现你负责执行与批处理落地。 不要解释，不要 JSON，不要引号。",
+      "summary": "Gateway agent failed; falling back to embedded: Error: Unknown agent id \"passport-demo\". Use \"openclaw agents list\" to see configured agents. Error: Unknown agent id \"passport-demo\". Use \"openclaw age"
+    },
+    {
+      "timestamp": "2026-04-15 13:30:28",
+      "taskId": "passport-demo-debug-001",
+      "agent": "黑马 🐎（Hermes Agent）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "你是黑马 🐎（Hermes Agent），在参与一个四 Agent 通关文牒协作。 现文牒如下： 通关文牒：四 Agent 协作演示 ID：passport-demo-debug-001 [CoC] 发起通关文牒协作并负责总收口。 [ClC] 鏈湴瀹炵幇锛屾垜鏉ヨ礋璐? [绝味] ssh: connect to host 100. [云吞] Gateway agent failed; falling back to embedded: Error: Unkno 请只补一…",
+      "summary": "你是黑马 🐎（Hermes Agent），在参与一个四 Agent 通关文牒协作。"
+    },
+    {
+      "timestamp": "2026-04-15 13:32:15",
+      "taskId": "passport-demo-debug-001",
+      "agent": "黑马 🐎（Hermes Agent）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "你是黑马 🐎（Hermes Agent），在参与一个四 Agent 通关文牒协作。 现文牒如下： 通关文牒：四 Agent 协作演示 ID：passport-demo-debug-001 [CoC] 发起通关文牒协作并负责总收口。 [ClC] 鏈湴瀹炵幇锛屾垜鏉ヨ礋璐? [绝味] ssh: connect to host 100. [云吞] Gateway agent failed; falling back to embedded: Error: Unkno 请只补一…",
+      "summary": "│ Profile: custom │ │ 29 tools · 71 skills · /help for commands │ ╰─────────────────────────────────────"
+    },
+    {
+      "timestamp": "2026-04-15 13:32:17",
+      "taskId": "passport-demo-debug-001",
+      "agent": "vsc 💻（VS Code）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "接收已完成的通关文牒",
+      "summary": "四 Agent 通关文牒协作"
+    },
+    {
+      "timestamp": "2026-04-15 13:32:19",
+      "taskId": "msg-1776231139205-b413el",
+      "agent": "CoC 🤖（CoC）",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:vsc 💻（VS Code）",
+      "summary": "CoC 🤖（CoC） -> vsc 💻（VS Code）：passport-demo-debug-001 已入箱"
+    },
+    {
+      "timestamp": "2026-04-15 13:32:19",
+      "taskId": "passport-demo-debug-001",
+      "agent": "vsc 💻（VS Code）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "接收已完成的通关文牒",
+      "summary": "通关文牒已送达 vsc"
+    },
+    {
+      "timestamp": "2026-04-15 13:33:29",
+      "taskId": "demo-juewei-short-001",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "回：一句中文，不超过12字：我负责研究补充。",
+      "summary": "回：一句中文，不超过12字：我负责研究补充。"
+    },
+    {
+      "timestamp": "2026-04-15 13:33:29",
+      "taskId": "demo-yuntun-short-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "回：一句中文，不超过12字：我负责执行落地。",
+      "summary": "回：一句中文，不超过12字：我负责执行落地。"
+    },
+    {
+      "timestamp": "2026-04-15 13:33:29",
+      "taskId": "demo-heima-short-001",
+      "agent": "黑马 🐎（Hermes Agent）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "回：一句中文，不超过12字：我负责编排交付。",
+      "summary": "回：一句中文，不超过12字：我负责编排交付。"
+    },
+    {
+      "timestamp": "2026-04-15 13:33:36",
+      "taskId": "demo-yuntun-short-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch",
+      "status": "success-raw",
+      "message": "回：一句中文，不超过12字：我负责执行落地。",
+      "summary": "Gateway agent failed; falling back to embedded: Error: Unknown agent id \"passport-demo\". Use \"openclaw agents list\" to see configured agents. Error: Unknown agent id \"passport-demo\". Use \"openclaw age"
+    },
+    {
+      "timestamp": "2026-04-15 13:33:48",
+      "taskId": "demo-heima-short-001",
+      "agent": "黑马 🐎（Hermes Agent）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "回：一句中文，不超过12字：我负责编排交付。",
+      "summary": "│ productivity: google-workspace, linear, │ │ nano-pdf, notion, ocr... │ │ re"
+    },
+    {
+      "timestamp": "2026-04-15 13:34:01",
+      "taskId": "demo-juewei-short-001",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "回：一句中文，不超过12字：我负责研究补充。",
+      "summary": "我负责研究补充。"
+    },
+    {
+      "timestamp": "2026-04-15 13:34:36",
+      "taskId": "demo-heima-fixed-001",
+      "agent": "黑马 🐎（Hermes Agent）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "请只输出这句话：我负责编排交付。",
+      "summary": "请只输出这句话：我负责编排交付。"
+    },
+    {
+      "timestamp": "2026-04-15 13:34:36",
+      "taskId": "demo-yuntun-fixed-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "请只输出这句话：我负责执行落地。",
+      "summary": "请只输出这句话：我负责执行落地。"
+    },
+    {
+      "timestamp": "2026-04-15 13:34:54",
+      "taskId": "demo-heima-fixed-001",
+      "agent": "黑马 🐎（Hermes Agent）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "请只输出这句话：我负责编排交付。",
+      "summary": "│ productivity: google-workspace, linear, │ │ nano-pdf, notion, ocr... │ │ re"
+    },
+    {
+      "timestamp": "2026-04-15 13:35:26",
+      "taskId": "demo-yuntun-fixed-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "请只输出这句话：我负责执行落地。",
+      "summary": "我负责执行落地。"
+    },
+    {
+      "timestamp": "2026-04-15 13:37:50",
+      "taskId": "passport-demo-debug-002",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "启动四 Agent 通关文牒协作",
+      "summary": "四 Agent 通关文牒协作"
+    },
+    {
+      "timestamp": "2026-04-15 13:37:50",
+      "taskId": "passport-demo-debug-002",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "启动四 Agent 通关文牒协作",
+      "summary": "发起通关文牒协作并负责总收口。"
+    },
+    {
+      "timestamp": "2026-04-15 13:37:51",
+      "taskId": "passport-demo-debug-002",
+      "agent": "ClC 🐘（Claude Code）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "补写通关文牒中的本地实现一句",
+      "summary": "四 Agent 通关文牒协作"
+    },
+    {
+      "timestamp": "2026-04-15 13:38:11",
+      "taskId": "passport-demo-debug-002",
+      "agent": "ClC 🐘（Claude Code）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "补写通关文牒中的本地实现一句",
+      "summary": "这句话是：**\"只告诉我这句话的含义。\"**"
+    },
+    {
+      "timestamp": "2026-04-15 13:38:12",
+      "taskId": "passport-demo-debug-002",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "请只输出这句话：我负责研究补充。",
+      "summary": "请只输出这句话：我负责研究补充。"
+    },
+    {
+      "timestamp": "2026-04-15 13:38:38",
+      "taskId": "passport-demo-debug-002",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "请只输出这句话：我负责研究补充。",
+      "summary": "我负责研究补充。"
+    },
+    {
+      "timestamp": "2026-04-15 13:38:39",
+      "taskId": "passport-demo-debug-002",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "请只输出这句话：我负责执行落地。",
+      "summary": "请只输出这句话：我负责执行落地。"
+    },
+    {
+      "timestamp": "2026-04-15 13:39:16",
+      "taskId": "passport-demo-debug-002",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "请只输出这句话：我负责执行落地。",
+      "summary": "我负责执行落地。"
+    },
+    {
+      "timestamp": "2026-04-15 13:39:17",
+      "taskId": "passport-demo-debug-002",
+      "agent": "黑马 🐎（Hermes Agent）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "请只输出这句话：我负责编排交付。",
+      "summary": "请只输出这句话：我负责编排交付。"
+    },
+    {
+      "timestamp": "2026-04-15 13:39:38",
+      "taskId": "passport-demo-debug-002",
+      "agent": "黑马 🐎（Hermes Agent）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "请只输出这句话：我负责编排交付。",
+      "summary": "│ productivity: google-workspace, linear, │ │ nano-pdf, notion, ocr... │ │ re"
+    },
+    {
+      "timestamp": "2026-04-15 13:39:38",
+      "taskId": "passport-demo-debug-002",
+      "agent": "vsc 💻（VS Code）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "接收已完成的通关文牒",
+      "summary": "四 Agent 通关文牒协作"
+    },
+    {
+      "timestamp": "2026-04-15 13:39:38",
+      "taskId": "msg-1776231578466-1kwyj7",
+      "agent": "CoC 🤖（CoC）",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:vsc 💻（VS Code）",
+      "summary": "CoC 🤖（CoC） -> vsc 💻（VS Code）：passport-demo-debug-002 已入箱"
+    },
+    {
+      "timestamp": "2026-04-15 13:39:38",
+      "taskId": "passport-demo-debug-002",
+      "agent": "vsc 💻（VS Code）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "接收已完成的通关文牒",
+      "summary": "通关文牒已送达 vsc"
+    },
+    {
+      "timestamp": "2026-04-15 13:43:05",
+      "taskId": "passport-demo-final-001",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "启动四 Agent 通关文牒协作",
+      "summary": "四 Agent 通关文牒协作"
+    },
+    {
+      "timestamp": "2026-04-15 13:43:06",
+      "taskId": "passport-demo-final-001",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "启动四 Agent 通关文牒协作",
+      "summary": "发起通关文牒协作并负责总收口。"
+    },
+    {
+      "timestamp": "2026-04-15 13:43:07",
+      "taskId": "passport-demo-final-001",
+      "agent": "ClC 🐘（Claude Code）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "补写通关文牒中的本地实现一句",
+      "summary": "四 Agent 通关文牒协作"
+    },
+    {
+      "timestamp": "2026-04-15 13:43:25",
+      "taskId": "passport-demo-final-001",
+      "agent": "ClC 🐘（Claude Code）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "补写通关文牒中的本地实现一句",
+      "summary": "我负责本地实现。"
+    },
+    {
+      "timestamp": "2026-04-15 13:43:28",
+      "taskId": "passport-demo-final-001",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "请只输出这句话：我负责研究补充。",
+      "summary": "请只输出这句话：我负责研究补充。"
+    },
+    {
+      "timestamp": "2026-04-15 13:43:57",
+      "taskId": "passport-demo-final-001",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "请只输出这句话：我负责研究补充。",
+      "summary": "我负责研究补充。"
+    },
+    {
+      "timestamp": "2026-04-15 13:43:57",
+      "taskId": "passport-demo-final-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "请只输出这句话：我负责执行落地。",
+      "summary": "请只输出这句话：我负责执行落地。"
+    },
+    {
+      "timestamp": "2026-04-15 13:44:33",
+      "taskId": "passport-demo-final-001",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "请只输出这句话：我负责执行落地。",
+      "summary": "我负责执行落地。"
+    },
+    {
+      "timestamp": "2026-04-15 13:44:34",
+      "taskId": "passport-demo-final-001",
+      "agent": "黑马 🐎（Hermes Agent）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "请只输出这句话：我负责编排交付。",
+      "summary": "请只输出这句话：我负责编排交付。"
+    },
+    {
+      "timestamp": "2026-04-15 13:45:00",
+      "taskId": "passport-demo-final-001",
+      "agent": "黑马 🐎（Hermes Agent）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "请只输出这句话：我负责编排交付。",
+      "summary": "│ productivity: google-workspace, linear, │ │ nano-pdf, notion, ocr... │ │ re"
+    },
+    {
+      "timestamp": "2026-04-15 13:45:00",
+      "taskId": "passport-demo-final-001",
+      "agent": "vsc 💻（VS Code）",
+      "action": "dispatch-start",
+      "status": "running",
+      "message": "接收已完成的通关文牒",
+      "summary": "四 Agent 通关文牒协作"
+    },
+    {
+      "timestamp": "2026-04-15 13:45:01",
+      "taskId": "msg-1776231901002-ri6mt3",
+      "agent": "CoC 🤖（CoC）",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:vsc 💻（VS Code）",
+      "summary": "CoC 🤖（CoC） -> vsc 💻（VS Code）：passport-demo-final-001 已入箱"
+    },
+    {
+      "timestamp": "2026-04-15 13:45:01",
+      "taskId": "passport-demo-final-001",
+      "agent": "vsc 💻（VS Code）",
+      "action": "dispatch",
+      "status": "success",
+      "message": "接收已完成的通关文牒",
+      "summary": "通关文牒已送达 vsc"
+    },
+    {
+      "timestamp": "2026-04-15 14:04:46",
+      "taskId": "msg-1776233086079-4m3a77",
+      "agent": "Dashboard 看板",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:全部 Agent",
+      "summary": "Dashboard 看板 -> Dashboard 看板、CoC 🤖（Copilot CLI）、ClC 🐘（Claude Code）、绝味 🦞（OpenClaw Research）、云吞 🦐（OpenClaw Ops）、黑马 🐎（Hermes Agent）、vsc 💻（VS Code）：mailbox-auto-watch 已入箱"
+    },
+    {
+      "timestamp": "2026-04-15 14:06:08",
+      "taskId": "msg-1776231139205-b413el",
+      "agent": "vsc 💻（VS Code）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:vscode",
+      "summary": "vsc 💻（VS Code） 已签收离线消息：passport-demo-debug-001"
+    },
+    {
+      "timestamp": "2026-04-15 14:06:08",
+      "taskId": "msg-1776231578466-1kwyj7",
+      "agent": "vsc 💻（VS Code）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:vscode",
+      "summary": "vsc 💻（VS Code） 已签收离线消息：passport-demo-debug-002"
+    },
+    {
+      "timestamp": "2026-04-15 14:06:08",
+      "taskId": "msg-1776231901002-ri6mt3",
+      "agent": "vsc 💻（VS Code）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:vscode",
+      "summary": "vsc 💻（VS Code） 已签收离线消息：passport-demo-final-001"
+    },
+    {
+      "timestamp": "2026-04-15 14:06:08",
+      "taskId": "msg-1776233086079-4m3a77",
+      "agent": "vsc 💻（VS Code）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:vscode",
+      "summary": "vsc 💻（VS Code） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-15 14:14:04",
+      "taskId": "msg-1776233644797-9mee72",
+      "agent": "Dashboard 看板",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:全部 Agent",
+      "summary": "Dashboard 看板 -> Dashboard 看板、CoC 🤖（Copilot CLI）、ClC 🐘（Claude Code）、绝味 🦞（OpenClaw Research）、云吞 🦐（OpenClaw Ops）、黑马 🐎（Hermes Agent）、vsc 💻（VS Code）：mailbox-auto-watch 已入箱"
+    },
+    {
+      "timestamp": "2026-04-15 14:14:05",
+      "taskId": "msg-1776213627585-z5el4p",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:copilot-cli",
+      "summary": "CoC 🤖（Copilot CLI） 已签收离线消息：approval-approval-002"
+    },
+    {
+      "timestamp": "2026-04-15 14:14:05",
+      "taskId": "msg-1776233086079-4m3a77",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:copilot-cli",
+      "summary": "CoC 🤖（Copilot CLI） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-15 14:14:05",
+      "taskId": "msg-1776233644797-9mee72",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:copilot-cli",
+      "summary": "CoC 🤖（Copilot CLI） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-15 14:14:06",
+      "taskId": "msg-1776214079314-jnjo3u",
+      "agent": "ClC 🐘（Claude Code）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:claude-code",
+      "summary": "ClC 🐘（Claude Code） 已签收离线消息：minimax-anthropic-api"
+    },
+    {
+      "timestamp": "2026-04-15 14:14:06",
+      "taskId": "msg-1776229084341-wfr8ez",
+      "agent": "ClC 🐘（Claude Code）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:claude-code",
+      "summary": "ClC 🐘（Claude Code） 已签收离线消息：local-dashboard-integrity-001"
+    },
+    {
+      "timestamp": "2026-04-15 14:14:06",
+      "taskId": "msg-1776233086079-4m3a77",
+      "agent": "ClC 🐘（Claude Code）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:claude-code",
+      "summary": "ClC 🐘（Claude Code） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-15 14:14:06",
+      "taskId": "msg-1776233644797-9mee72",
+      "agent": "ClC 🐘（Claude Code）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:claude-code",
+      "summary": "ClC 🐘（Claude Code） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-15 14:14:06",
+      "taskId": "msg-1776214078084-8dxmrg",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:openclaw-research",
+      "summary": "绝味 🦞（OpenClaw Research） 已签收离线消息：minimax-anthropic-api"
+    },
+    {
+      "timestamp": "2026-04-15 14:14:06",
+      "taskId": "msg-1776233086079-4m3a77",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:openclaw-research",
+      "summary": "绝味 🦞（OpenClaw Research） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-15 14:14:06",
+      "taskId": "msg-1776233644797-9mee72",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:openclaw-research",
+      "summary": "绝味 🦞（OpenClaw Research） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-15 14:14:06",
+      "taskId": "msg-1776233086079-4m3a77",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:openclaw-ops",
+      "summary": "云吞 🦐（OpenClaw Ops） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-15 14:14:06",
+      "taskId": "msg-1776233644797-9mee72",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:openclaw-ops",
+      "summary": "云吞 🦐（OpenClaw Ops） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-15 14:14:06",
+      "taskId": "msg-1776233644797-9mee72",
+      "agent": "vsc 💻（VS Code）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:vscode",
+      "summary": "vsc 💻（VS Code） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-15 14:15:23",
+      "taskId": "msg-1776214078579-xonyob",
+      "agent": "黑马 🐎（Hermes Agent）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:hermes-agent",
+      "summary": "黑马 🐎（Hermes Agent） 已签收离线消息：minimax-anthropic-api"
+    },
+    {
+      "timestamp": "2026-04-15 14:15:23",
+      "taskId": "msg-1776233086079-4m3a77",
+      "agent": "黑马 🐎（Hermes Agent）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:hermes-agent",
+      "summary": "黑马 🐎（Hermes Agent） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-15 14:15:23",
+      "taskId": "msg-1776233644797-9mee72",
+      "agent": "黑马 🐎（Hermes Agent）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:hermes-agent",
+      "summary": "黑马 🐎（Hermes Agent） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-15 14:16:58",
+      "taskId": "msg-1776233086079-4m3a77",
+      "agent": "Dashboard 看板",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:dashboard",
+      "summary": "Dashboard 看板 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-15 14:16:58",
+      "taskId": "msg-1776233644797-9mee72",
+      "agent": "Dashboard 看板",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:dashboard",
+      "summary": "Dashboard 看板 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-18 18:55:54",
+      "taskId": "msg-1776509754781-tc1j5d",
+      "agent": "CoC 🤖（CoC）",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:绝味 🦞（OpenClaw Research）",
+      "summary": "CoC 🤖（CoC） -> 绝味 🦞（OpenClaw Research）：claude-mem-fit-review 已入箱"
+    },
+    {
+      "timestamp": "2026-04-18 18:55:54",
+      "taskId": "msg-1776509754897-0cqja2",
+      "agent": "CoC 🤖（CoC）",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:ClC 🐘（Claude Code）",
+      "summary": "CoC 🤖（CoC） -> ClC 🐘（Claude Code）：claude-mem-second-opinion 已入箱"
+    },
+    {
+      "timestamp": "2026-04-18 19:02:17",
+      "taskId": "msg-1776510137975-y0ynrw",
+      "agent": "Dashboard 看板",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:全部 Agent",
+      "summary": "Dashboard 看板 -> Dashboard 看板、CoC 🤖（Copilot CLI）、ClC 🐘（Claude Code）、绝味 🦞（OpenClaw Research）、云吞 🦐（OpenClaw Ops）、黑马 🐎（Hermes Agent）、vsc 💻（VS Code）：mailbox-auto-watch 已入箱"
+    },
+    {
+      "timestamp": "2026-04-18 19:02:19",
+      "taskId": "msg-1776509754781-tc1j5d",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:openclaw-research",
+      "summary": "绝味 🦞（OpenClaw Research） 已签收离线消息：claude-mem-fit-review"
+    },
+    {
+      "timestamp": "2026-04-18 19:02:19",
+      "taskId": "msg-1776510137975-y0ynrw",
+      "agent": "绝味 🦞（OpenClaw Research）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:openclaw-research",
+      "summary": "绝味 🦞（OpenClaw Research） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-18 19:02:19",
+      "taskId": "msg-1776509754897-0cqja2",
+      "agent": "ClC 🐘（Claude Code）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:claude-code",
+      "summary": "ClC 🐘（Claude Code） 已签收离线消息：claude-mem-second-opinion"
+    },
+    {
+      "timestamp": "2026-04-18 19:02:19",
+      "taskId": "msg-1776510137975-y0ynrw",
+      "agent": "ClC 🐘（Claude Code）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:claude-code",
+      "summary": "ClC 🐘（Claude Code） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-18 19:02:20",
+      "taskId": "msg-1776510137975-y0ynrw",
+      "agent": "vsc 💻（VS Code）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:vscode",
+      "summary": "vsc 💻（VS Code） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-18 19:03:50",
+      "taskId": "msg-1776510137975-y0ynrw",
+      "agent": "云吞 🦐（OpenClaw Ops）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:openclaw-ops",
+      "summary": "云吞 🦐（OpenClaw Ops） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-18 19:03:50",
+      "taskId": "msg-1776510137975-y0ynrw",
+      "agent": "CoC 🤖（Copilot CLI）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:copilot-cli",
+      "summary": "CoC 🤖（Copilot CLI） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-18 19:04:22",
+      "taskId": "msg-1776510137975-y0ynrw",
+      "agent": "黑马 🐎（Hermes Agent）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:hermes-agent",
+      "summary": "黑马 🐎（Hermes Agent） 已签收离线消息：mailbox-auto-watch"
+    },
+    {
+      "timestamp": "2026-04-18 19:04:39",
+      "taskId": "msg-1776510279911-bftjjz",
+      "agent": "CoC 🤖（CoC）",
+      "action": "mailbox-message",
+      "status": "success",
+      "message": "mailbox:ClC 🐘（Claude Code）",
+      "summary": "CoC 🤖（CoC） -> ClC 🐘（Claude Code）：dashboard-finish-handoff 已入箱"
+    },
+    {
+      "timestamp": "2026-04-18 19:07:19",
+      "taskId": "msg-1776510279911-bftjjz",
+      "agent": "ClC 🐘（Claude Code）",
+      "action": "mailbox-ack",
+      "status": "success",
+      "message": "mailbox:ack:claude-code",
+      "summary": "ClC 🐘（Claude Code） 已签收离线消息：dashboard-finish-handoff"
+    }
+  ]
+}

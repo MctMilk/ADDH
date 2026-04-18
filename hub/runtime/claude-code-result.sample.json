@@ -1,0 +1,26 @@
+{
+  "messageId": "msg-claude-result-001",
+  "timestamp": "2026-04-13T22:00:00+08:00",
+  "source": "claude-code",
+  "target": "hub",
+  "messageType": "status-update",
+  "stage": "execution",
+  "taskId": "task-demo-001",
+  "payload": {
+    "summary": "已完成首页搜索筛选功能，并保持现有页面样式与结构。",
+    "changedAssets": [
+      "src/pages/home.tsx",
+      "src/components/search-bar.tsx"
+    ],
+    "openRisks": [
+      "需要在真实数据量较大时再做一次性能观察"
+    ],
+    "needsApproval": false,
+    "nextSuggestedStage": "validation"
+  },
+  "audit": {
+    "requiresApproval": false,
+    "reviewGate": "G2 执行开发",
+    "humanReadableSummary": "Claude Code 已返回实现结果，Hub 应将任务推进到验证阶段。"
+  }
+}

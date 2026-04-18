@@ -1,0 +1,40 @@
+{
+  "routes": [
+    {
+      "taskType": "research-request",
+      "primaryAgent": "openclaw-research",
+      "fallbackAgent": "copilot-cli",
+      "reviewGate": "G1 方案设计"
+    },
+    {
+      "taskType": "implementation-task",
+      "primaryAgent": "claude-code",
+      "fallbackAgent": "copilot-cli",
+      "reviewGate": "G2 执行开发"
+    },
+    {
+      "taskType": "workflow-request",
+      "primaryAgent": "hermes-agent",
+      "fallbackAgent": "openclaw-ops",
+      "reviewGate": "G2 执行开发"
+    },
+    {
+      "taskType": "batch-job",
+      "primaryAgent": "openclaw-ops",
+      "fallbackAgent": "hermes-agent",
+      "reviewGate": "G2 执行开发"
+    },
+    {
+      "taskType": "quality-review",
+      "primaryAgent": "copilot-cli",
+      "fallbackAgent": "human-owner",
+      "reviewGate": "G3 验证测试"
+    },
+    {
+      "taskType": "approval-request",
+      "primaryAgent": "human-owner",
+      "fallbackAgent": "copilot-cli",
+      "reviewGate": "G4 发布准备"
+    }
+  ]
+}

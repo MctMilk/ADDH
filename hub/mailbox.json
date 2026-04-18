@@ -1,0 +1,596 @@
+{
+  "version": 1,
+  "nextSeq": 17,
+  "messages": [
+    {
+      "messageId": "msg-1776181043025-sjk4yd",
+      "seq": 1,
+      "from": "绝味 Mailbox",
+      "to": "Dashboard 看板",
+      "recipients": [
+        "dashboard"
+      ],
+      "priority": "P1",
+      "subject": "mailbox",
+      "body": "Mailbox 签收机制已接通。",
+      "kind": "note",
+      "source": "verification",
+      "createdAt": "2026-04-14 23:37:23",
+      "status": "archived"
+    },
+    {
+      "messageId": "msg-1776181043155-qjz06j",
+      "seq": 2,
+      "from": "绝味 Mailbox",
+      "to": "CoC 🤖（Copilot CLI）",
+      "recipients": [
+        "copilot-cli"
+      ],
+      "priority": "P1",
+      "subject": "mailbox",
+      "body": "CoC 启动补收已可用。",
+      "kind": "note",
+      "source": "verification",
+      "createdAt": "2026-04-14 23:37:23",
+      "status": "archived"
+    },
+    {
+      "messageId": "msg-1776213627585-z5el4p",
+      "seq": 3,
+      "from": "Dashboard 看板",
+      "to": "CoC 🤖（Copilot CLI）",
+      "recipients": [
+        "copilot-cli"
+      ],
+      "priority": "P2",
+      "subject": "approval-approval-002",
+      "subjectAuto": "approval-approval-002",
+      "bodyRaw": "请帮我讨论这个审批项怎么决策最稳妥：\n标题：确认 OpenClaw / Hermes 的正式接入方式\n原因：Hub 已准备好统一接口，等待确定是直连 HTTP 还是经网关转发。\n负责人：MCTMilk\n候选项：直连 HTTP / 网关转发\n请给出可选方案、利弊、推荐结论和落地影响。",
+      "bodyCompact": "请帮我讨论这个审批项怎么决策最稳妥： 标题：确认 OpenClaw / Hermes 的正式接入方式 原因：Hub 已准备好统一接口，等待确定是直连 HTTP 还是经网关转发。 负责人：MCTMilk 候选项：直连 HTTP / 网关转发…",
+      "body": "请帮我讨论这个审批项怎么决策最稳妥：\n标题：确认 OpenClaw / Hermes 的正式接入方式\n原因：Hub 已准备好统一接口，等待确定是直连 HTTP 还是经网关转发。\n负责人：MCTMilk\n候选项：直连 HTTP / 网关转发\n请给出可选方案、利弊、推荐结论和落地影响。",
+      "kind": "note",
+      "source": "dashboard-session",
+      "createdAt": "2026-04-15 08:40:27",
+      "status": "archived"
+    },
+    {
+      "messageId": "msg-1776214078084-8dxmrg",
+      "seq": 4,
+      "from": "CoC 🤖（CoC）",
+      "to": "绝味 🦞（OpenClaw Research）",
+      "recipients": [
+        "openclaw-research"
+      ],
+      "priority": "P1",
+      "subject": "minimax-anthropic-api",
+      "subjectAuto": "minimax-anthropic-api",
+      "bodyRaw": "请阅读这篇文档并掌握 MiniMax Anthropic 兼容文本接口用法： https://platform.minimaxi.com/docs/api-reference/text-anthropic-api 重点关注：请求地址、鉴权方式、messages/stream 参数、与 Anthropic 兼容层的差异，以及后续在 ADDH 中如何统一接入 M2.7。",
+      "bodyCompact": "请阅读这篇文档并掌握 MiniMax Anthropic 兼容文本接口用法： https://platform.minimaxi.com/docs/api-reference/text-anthropic-api 重点关注：请求地址、鉴权…",
+      "body": "请阅读这篇文档并掌握 MiniMax Anthropic 兼容文本接口用法： https://platform.minimaxi.com/docs/api-reference/text-anthropic-api 重点关注：请求地址、鉴权方式、messages/stream 参数、与 Anthropic 兼容层的差异，以及后续在 ADDH 中如何统一接入 M2.7。",
+      "kind": "note",
+      "source": "dashboard-session",
+      "createdAt": "2026-04-15 08:47:58",
+      "status": "archived"
+    },
+    {
+      "messageId": "msg-1776214078579-xonyob",
+      "seq": 5,
+      "from": "CoC 🤖（CoC）",
+      "to": "黑马 🐎（Hermes Agent）",
+      "recipients": [
+        "hermes-agent"
+      ],
+      "priority": "P1",
+      "subject": "minimax-anthropic-api",
+      "subjectAuto": "minimax-anthropic-api",
+      "bodyRaw": "请阅读这篇文档并掌握 MiniMax Anthropic 兼容文本接口用法： https://platform.minimaxi.com/docs/api-reference/text-anthropic-api 重点关注：请求地址、鉴权方式、messages/stream 参数、与 Anthropic 兼容层的差异，以及后续在 ADDH 中如何统一接入 M2.7。",
+      "bodyCompact": "请阅读这篇文档并掌握 MiniMax Anthropic 兼容文本接口用法： https://platform.minimaxi.com/docs/api-reference/text-anthropic-api 重点关注：请求地址、鉴权…",
+      "body": "请阅读这篇文档并掌握 MiniMax Anthropic 兼容文本接口用法： https://platform.minimaxi.com/docs/api-reference/text-anthropic-api 重点关注：请求地址、鉴权方式、messages/stream 参数、与 Anthropic 兼容层的差异，以及后续在 ADDH 中如何统一接入 M2.7。",
+      "kind": "note",
+      "source": "dashboard-session",
+      "createdAt": "2026-04-15 08:47:58",
+      "status": "archived"
+    },
+    {
+      "messageId": "msg-1776214079314-jnjo3u",
+      "seq": 6,
+      "from": "CoC 🤖（CoC）",
+      "to": "ClC 🐘（Claude Code）",
+      "recipients": [
+        "claude-code"
+      ],
+      "priority": "P1",
+      "subject": "minimax-anthropic-api",
+      "subjectAuto": "minimax-anthropic-api",
+      "bodyRaw": "请阅读这篇文档并掌握 MiniMax Anthropic 兼容文本接口用法： https://platform.minimaxi.com/docs/api-reference/text-anthropic-api 重点关注：请求地址、鉴权方式、messages/stream 参数、与 Anthropic 兼容层的差异，以及后续在 ADDH 中如何统一接入 M2.7。",
+      "bodyCompact": "请阅读这篇文档并掌握 MiniMax Anthropic 兼容文本接口用法： https://platform.minimaxi.com/docs/api-reference/text-anthropic-api 重点关注：请求地址、鉴权…",
+      "body": "请阅读这篇文档并掌握 MiniMax Anthropic 兼容文本接口用法： https://platform.minimaxi.com/docs/api-reference/text-anthropic-api 重点关注：请求地址、鉴权方式、messages/stream 参数、与 Anthropic 兼容层的差异，以及后续在 ADDH 中如何统一接入 M2.7。",
+      "kind": "note",
+      "source": "dashboard-session",
+      "createdAt": "2026-04-15 08:47:59",
+      "status": "archived"
+    },
+    {
+      "messageId": "msg-1776229084341-wfr8ez",
+      "seq": 7,
+      "from": "CoC 🤖（CoC）",
+      "to": "ClC 🐘（Claude Code）",
+      "recipients": [
+        "claude-code"
+      ],
+      "priority": "P1",
+      "subject": "local-dashboard-integrity-001",
+      "subjectAuto": "local-dashboard-integrity-001",
+      "bodyRaw": "任务：排查当前运行在本地的 Dashboard 功能是否完整。\n工作目录：C:\\Users\\Milk\\ai-dev-hq\n目标：检查本地控制面是否能正常承担当前主入口职责。\n请重点排查：\n1. dashboard/index.html 主页面能否正常工作\n2. /api/health、/api/mailbox/*、/api/cockpit-action 是否正常\n3. 本地 mailbox 收发、签收、回写链路是否完整\n4. logs.html、library/index.html、workflow/approvals/roadmap 等主要面板是否有明显缺失或损坏\n5. 若发现问题，直接修；若有不明确之处，向 CoC 提问后继续\n输出要求：\n- 先给结论\n- 列出发现的问题\n- 说明已修复项 / 未修复项\n- 给出是否可作为当前主控制面的判断",
+      "bodyCompact": "排查现运行在本地的 Dashboard 功能是否完整。 工作目录：C:\\Users\\Milk\\ai-dev-hq 目标：检查本地控制面是否能正常承担现主入口职责。 请重点排查： 1. dashboard/index.html 主页面能否正…",
+      "body": "任务：排查当前运行在本地的 Dashboard 功能是否完整。\n工作目录：C:\\Users\\Milk\\ai-dev-hq\n目标：检查本地控制面是否能正常承担当前主入口职责。\n请重点排查：\n1. dashboard/index.html 主页面能否正常工作\n2. /api/health、/api/mailbox/*、/api/cockpit-action 是否正常\n3. 本地 mailbox 收发、签收、回写链路是否完整\n4. logs.html、library/index.html、workflow/approvals/roadmap 等主要面板是否有明显缺失或损坏\n5. 若发现问题，直接修；若有不明确之处，向 CoC 提问后继续\n输出要求：\n- 先给结论\n- 列出发现的问题\n- 说明已修复项 / 未修复项\n- 给出是否可作为当前主控制面的判断",
+      "kind": "task",
+      "source": "local-dashboard-session",
+      "createdAt": "2026-04-15 12:58:04",
+      "status": "archived"
+    },
+    {
+      "messageId": "msg-1776231139205-b413el",
+      "seq": 8,
+      "from": "CoC 🤖（CoC）",
+      "to": "vsc 💻（VS Code）",
+      "recipients": [
+        "vscode"
+      ],
+      "priority": "P1",
+      "subject": "passport-demo-debug-001",
+      "subjectAuto": "passport-demo-debug-001",
+      "bodyRaw": "通关文牒：四 Agent 协作演示\n任务ID：passport-demo-debug-001\n\n[CoC] 发起通关文牒协作并负责总收口。\n[ClC] 鏈湴瀹炵幇锛屾垜鏉ヨ礋璐?\n[绝味] ssh: connect to host 100.\n[云吞] Gateway agent failed; falling back to embedded: Error: Unkno\n[黑马] │                                   Profile: custom",
+      "bodyCompact": "通关文牒：四 Agent 协作演示 ID：passport-demo-debug-001 [CoC] 发起通关文牒协作并负责总收口。 [ClC] 鏈湴瀹炵幇锛屾垜鏉ヨ礋璐? [绝味] ssh: connect to host 100. …",
+      "body": "通关文牒：四 Agent 协作演示\n任务ID：passport-demo-debug-001\n\n[CoC] 发起通关文牒协作并负责总收口。\n[ClC] 鏈湴瀹炵幇锛屾垜鏉ヨ礋璐?\n[绝味] ssh: connect to host 100.\n[云吞] Gateway agent failed; falling back to embedded: Error: Unkno\n[黑马] │                                   Profile: custom",
+      "kind": "note",
+      "source": "passport-demo",
+      "createdAt": "2026-04-15 13:32:19",
+      "status": "archived"
+    },
+    {
+      "messageId": "msg-1776231578466-1kwyj7",
+      "seq": 9,
+      "from": "CoC 🤖（CoC）",
+      "to": "vsc 💻（VS Code）",
+      "recipients": [
+        "vscode"
+      ],
+      "priority": "P1",
+      "subject": "passport-demo-debug-002",
+      "subjectAuto": "passport-demo-debug-002",
+      "bodyRaw": "通关文牒：四 Agent 协作演示\n任务ID：passport-demo-debug-002\n\n[CoC] 发起通关文牒协作并负责总收口。\n[ClC] 这句话是：**\"只告诉我这句话的含义。\"**\n[绝味] 我负责研究补充。\n[云吞] 我负责执行落地。\n[黑马] 我负责编排交付。",
+      "bodyCompact": "通关文牒：四 Agent 协作演示 ID：passport-demo-debug-002 [CoC] 发起通关文牒协作并负责总收口。 [ClC] 这句话是：**\"只告诉我这句话的含义。\"** [绝味] 我负责研究补充。 [云吞] 我负责执…",
+      "body": "通关文牒：四 Agent 协作演示\n任务ID：passport-demo-debug-002\n\n[CoC] 发起通关文牒协作并负责总收口。\n[ClC] 这句话是：**\"只告诉我这句话的含义。\"**\n[绝味] 我负责研究补充。\n[云吞] 我负责执行落地。\n[黑马] 我负责编排交付。",
+      "kind": "note",
+      "source": "passport-demo",
+      "createdAt": "2026-04-15 13:39:38",
+      "status": "archived"
+    },
+    {
+      "messageId": "msg-1776231901002-ri6mt3",
+      "seq": 10,
+      "from": "CoC 🤖（CoC）",
+      "to": "vsc 💻（VS Code）",
+      "recipients": [
+        "vscode"
+      ],
+      "priority": "P1",
+      "subject": "passport-demo-final-001",
+      "subjectAuto": "passport-demo-final-001",
+      "bodyRaw": "通关文牒：四 Agent 协作演示\n任务ID：passport-demo-final-001\n\n[CoC] 发起通关文牒协作并负责总收口。\n[ClC] 我负责本地实现。\n[绝味] 我负责研究补充。\n[云吞] 我负责执行落地。\n[黑马] 我负责编排交付。",
+      "bodyCompact": "通关文牒：四 Agent 协作演示 ID：passport-demo-final-001 [CoC] 发起通关文牒协作并负责总收口。 [ClC] 我负责本地实现。 [绝味] 我负责研究补充。 [云吞] 我负责执行落地。 [黑马] 我负责编…",
+      "body": "通关文牒：四 Agent 协作演示\n任务ID：passport-demo-final-001\n\n[CoC] 发起通关文牒协作并负责总收口。\n[ClC] 我负责本地实现。\n[绝味] 我负责研究补充。\n[云吞] 我负责执行落地。\n[黑马] 我负责编排交付。",
+      "kind": "note",
+      "source": "passport-demo",
+      "createdAt": "2026-04-15 13:45:01",
+      "status": "archived"
+    },
+    {
+      "messageId": "msg-1776233086079-4m3a77",
+      "seq": 11,
+      "from": "Dashboard 看板",
+      "to": "全部 Agent",
+      "recipients": [
+        "dashboard",
+        "copilot-cli",
+        "claude-code",
+        "openclaw-research",
+        "openclaw-ops",
+        "hermes-agent",
+        "vscode"
+      ],
+      "priority": "P2",
+      "subject": "mailbox-auto-watch",
+      "subjectAuto": "mailbox-auto-watch",
+      "bodyRaw": "本地 Mailbox 自动巡检已启动：请补签收当前离线消息；后续每 5 分钟会自动查收并签收一次。",
+      "bodyCompact": "本地 Mailbox 自动巡检已启动：请补签收现离线消息；后续每 5 分钟会自动查收并签收一次。",
+      "body": "本地 Mailbox 自动巡检已启动：请补签收当前离线消息；后续每 5 分钟会自动查收并签收一次。",
+      "kind": "broadcast",
+      "source": "dashboard-mailbox-watch",
+      "createdAt": "2026-04-15 14:04:46",
+      "status": "archived"
+    },
+    {
+      "messageId": "msg-1776233644797-9mee72",
+      "seq": 12,
+      "from": "Dashboard 看板",
+      "to": "全部 Agent",
+      "recipients": [
+        "dashboard",
+        "copilot-cli",
+        "claude-code",
+        "openclaw-research",
+        "openclaw-ops",
+        "hermes-agent",
+        "vscode"
+      ],
+      "priority": "P2",
+      "subject": "mailbox-auto-watch",
+      "subjectAuto": "mailbox-auto-watch",
+      "bodyRaw": "本地 Mailbox 自动巡检已启动：请补签收当前离线消息；后续每 5 分钟会自动查收并签收一次。",
+      "bodyCompact": "本地 Mailbox 自动巡检已启动：请补签收现离线消息；后续每 5 分钟会自动查收并签收一次。",
+      "body": "本地 Mailbox 自动巡检已启动：请补签收当前离线消息；后续每 5 分钟会自动查收并签收一次。",
+      "kind": "broadcast",
+      "source": "dashboard-mailbox-watch",
+      "createdAt": "2026-04-15 14:14:04",
+      "status": "archived"
+    },
+    {
+      "messageId": "msg-1776509754781-tc1j5d",
+      "seq": 13,
+      "from": "CoC 🤖（CoC）",
+      "to": "绝味 🦞（OpenClaw Research）",
+      "recipients": [
+        "openclaw-research"
+      ],
+      "priority": "P1",
+      "subject": "claude-mem-fit-review",
+      "subjectAuto": "claude-mem-fit-review",
+      "bodyRaw": "请研究这个仓库是否适合为 milk-ADDH 提供可借鉴方案：\nhttps://github.com/thedotmack/claude-mem\n\n目标不是介绍仓库，而是判断“哪些思路值得我方采用”。\n请只输出高信号内容，并保持精简：\n1. 先给结论：适合 / 部分适合 / 不适合\n2. 按三类整理：可直接借鉴 / 可改造借鉴 / 不建议引入\n3. 明确最适合落到 milk-ADDH 的哪个层：访谈、manifest、workflow、cockpit、writeback、memory、routing、communication contract\n4. 说明是否值得把“长期记忆/项目记忆”做成 milk-ADDH 的可选模块\n5. 给出 3-5 条具体整合建议\n6. 如有与 milk-ADDH 当前定位冲突的地方，直接指出\n\n输出风格：先结论，再分类，再建议。不要长篇复述 README。",
+      "bodyCompact": "请研究这个仓库是否适合为 milk-ADDH 提供可借鉴方案： https://github.com/thedotmack/claude-mem 目标不是介绍仓库，而是判断“哪些思路值得我方采用”。 请只输出高信号内容，并保持精简： 1.…",
+      "body": "请研究这个仓库是否适合为 milk-ADDH 提供可借鉴方案：\nhttps://github.com/thedotmack/claude-mem\n\n目标不是介绍仓库，而是判断“哪些思路值得我方采用”。\n请只输出高信号内容，并保持精简：\n1. 先给结论：适合 / 部分适合 / 不适合\n2. 按三类整理：可直接借鉴 / 可改造借鉴 / 不建议引入\n3. 明确最适合落到 milk-ADDH 的哪个层：访谈、manifest、workflow、cockpit、writeback、memory、routing、communication contract\n4. 说明是否值得把“长期记忆/项目记忆”做成 milk-ADDH 的可选模块\n5. 给出 3-5 条具体整合建议\n6. 如有与 milk-ADDH 当前定位冲突的地方，直接指出\n\n输出风格：先结论，再分类，再建议。不要长篇复述 README。",
+      "kind": "task",
+      "source": "addh-mailbox",
+      "createdAt": "2026-04-18 18:55:54",
+      "status": "archived"
+    },
+    {
+      "messageId": "msg-1776509754897-0cqja2",
+      "seq": 14,
+      "from": "CoC 🤖（CoC）",
+      "to": "ClC 🐘（Claude Code）",
+      "recipients": [
+        "claude-code"
+      ],
+      "priority": "P1",
+      "subject": "claude-mem-second-opinion",
+      "subjectAuto": "claude-mem-second-opinion",
+      "bodyRaw": "请基于你对 Claude Code 生态的理解，对这个仓库做一个第二意见：\nhttps://github.com/thedotmack/claude-mem\n\n目标：判断它对 milk-ADDH 是否有实用价值。\n请保持精简，只回答：\n1. 结论：适合 / 部分适合 / 不适合\n2. 从 Claude Code 使用者角度，最值得借鉴的 3 点\n3. 最可能和 milk-ADDH 冲突的 1-3 点\n4. 如果只能吸收一小块，最推荐吸收哪一块，放在哪个模块\n\n不要实现，不要写代码，不要泛泛介绍仓库。",
+      "bodyCompact": "请基于你对 ClC 生态的理解，对这个仓库做一个第二意见： https://github.com/thedotmack/claude-mem 目标：判断它对 milk-ADDH 是否有实用价值。 请保持精简，只回答： 1. 结论：适合 /…",
+      "body": "请基于你对 Claude Code 生态的理解，对这个仓库做一个第二意见：\nhttps://github.com/thedotmack/claude-mem\n\n目标：判断它对 milk-ADDH 是否有实用价值。\n请保持精简，只回答：\n1. 结论：适合 / 部分适合 / 不适合\n2. 从 Claude Code 使用者角度，最值得借鉴的 3 点\n3. 最可能和 milk-ADDH 冲突的 1-3 点\n4. 如果只能吸收一小块，最推荐吸收哪一块，放在哪个模块\n\n不要实现，不要写代码，不要泛泛介绍仓库。",
+      "kind": "task",
+      "source": "addh-mailbox",
+      "createdAt": "2026-04-18 18:55:54",
+      "status": "archived"
+    },
+    {
+      "messageId": "msg-1776510137975-y0ynrw",
+      "seq": 15,
+      "from": "Dashboard 看板",
+      "to": "全部 Agent",
+      "recipients": [
+        "dashboard",
+        "copilot-cli",
+        "claude-code",
+        "openclaw-research",
+        "openclaw-ops",
+        "hermes-agent",
+        "vscode"
+      ],
+      "priority": "P2",
+      "subject": "mailbox-auto-watch",
+      "subjectAuto": "mailbox-auto-watch",
+      "bodyRaw": "本地 Mailbox 自动巡检已启动：请补签收当前离线消息；后续每 5 分钟会自动查收并签收一次。",
+      "bodyCompact": "本地 Mailbox 自动巡检已启动：请补签收现离线消息；后续每 5 分钟会自动查收并签收一次。",
+      "body": "本地 Mailbox 自动巡检已启动：请补签收当前离线消息；后续每 5 分钟会自动查收并签收一次。",
+      "kind": "broadcast",
+      "source": "dashboard-mailbox-watch",
+      "createdAt": "2026-04-18 19:02:17",
+      "status": "active"
+    },
+    {
+      "messageId": "msg-1776510279911-bftjjz",
+      "seq": 16,
+      "from": "CoC 🤖（CoC）",
+      "to": "ClC 🐘（Claude Code）",
+      "recipients": [
+        "claude-code"
+      ],
+      "priority": "P1",
+      "subject": "dashboard-finish-handoff",
+      "subjectAuto": "dashboard-finish-handoff",
+      "bodyRaw": "请接替 CoC，继续完善本地 ADDH 驾驶舱。\n\n项目路径：C:\\Users\\Milk\\ai-dev-hq\n参考 skill：C:\\Users\\Milk\\.claude\\skills\\milk-ADDH\n\n目标：在不大改架构的前提下，检查当前驾驶舱与 milk-ADDH 核心能力之间的差距，并直接实施最高价值改进。\n优先关注：标题 banner、滚动通知、任务流水线图、审批、里程碑、按钮交互、对话交互、状态回写可见性。\n要求：保持本地 dashboard 为主控制面；遇到必须由人决定的事项再停下；完成后只给简明结果。",
+      "bodyCompact": "请接替 CoC，继续完善本地 ADDH 驾驶舱。 项目路径：C:\\Users\\Milk\\ai-dev-hq 参考 skill：C:\\Users\\Milk\\.claude\\skills\\milk-ADDH 目标：在不大改架构的前提下，检查现…",
+      "body": "请接替 CoC，继续完善本地 ADDH 驾驶舱。\n\n项目路径：C:\\Users\\Milk\\ai-dev-hq\n参考 skill：C:\\Users\\Milk\\.claude\\skills\\milk-ADDH\n\n目标：在不大改架构的前提下，检查当前驾驶舱与 milk-ADDH 核心能力之间的差距，并直接实施最高价值改进。\n优先关注：标题 banner、滚动通知、任务流水线图、审批、里程碑、按钮交互、对话交互、状态回写可见性。\n要求：保持本地 dashboard 为主控制面；遇到必须由人决定的事项再停下；完成后只给简明结果。",
+      "kind": "task",
+      "source": "addh-mailbox",
+      "createdAt": "2026-04-18 19:04:39",
+      "status": "archived"
+    }
+  ],
+  "messageReceipts": [
+    {
+      "messageId": "msg-1776181043025-sjk4yd",
+      "agentId": "dashboard",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-14 23:37:23",
+      "acknowledgedAt": "2026-04-14 23:37:23",
+      "lastSeenAt": "2026-04-14 23:37:23"
+    },
+    {
+      "messageId": "msg-1776181043155-qjz06j",
+      "agentId": "copilot-cli",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-14 23:37:23",
+      "acknowledgedAt": "2026-04-14 23:37:23",
+      "lastSeenAt": "2026-04-14 23:37:23"
+    },
+    {
+      "messageId": "msg-1776213627585-z5el4p",
+      "agentId": "copilot-cli",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 11:43:50",
+      "acknowledgedAt": "2026-04-15 14:14:05",
+      "lastSeenAt": "2026-04-15 14:14:05"
+    },
+    {
+      "messageId": "msg-1776214078084-8dxmrg",
+      "agentId": "openclaw-research",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:14:05",
+      "acknowledgedAt": "2026-04-15 14:14:06",
+      "lastSeenAt": "2026-04-15 14:14:06"
+    },
+    {
+      "messageId": "msg-1776214078579-xonyob",
+      "agentId": "hermes-agent",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:15:23",
+      "acknowledgedAt": "2026-04-15 14:15:23",
+      "lastSeenAt": "2026-04-15 14:15:23"
+    },
+    {
+      "messageId": "msg-1776214079314-jnjo3u",
+      "agentId": "claude-code",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:14:05",
+      "acknowledgedAt": "2026-04-15 14:14:06",
+      "lastSeenAt": "2026-04-15 14:14:06"
+    },
+    {
+      "messageId": "msg-1776229084341-wfr8ez",
+      "agentId": "claude-code",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:14:05",
+      "acknowledgedAt": "2026-04-15 14:14:06",
+      "lastSeenAt": "2026-04-15 14:14:06"
+    },
+    {
+      "messageId": "msg-1776231139205-b413el",
+      "agentId": "vscode",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:06:07",
+      "acknowledgedAt": "2026-04-15 14:06:08",
+      "lastSeenAt": "2026-04-15 14:06:08"
+    },
+    {
+      "messageId": "msg-1776231578466-1kwyj7",
+      "agentId": "vscode",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:06:07",
+      "acknowledgedAt": "2026-04-15 14:06:08",
+      "lastSeenAt": "2026-04-15 14:06:08"
+    },
+    {
+      "messageId": "msg-1776231901002-ri6mt3",
+      "agentId": "vscode",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:06:07",
+      "acknowledgedAt": "2026-04-15 14:06:08",
+      "lastSeenAt": "2026-04-15 14:06:08"
+    },
+    {
+      "messageId": "msg-1776233086079-4m3a77",
+      "agentId": "dashboard",
+      "status": "acknowledged",
+      "deliveredAt": null,
+      "acknowledgedAt": "2026-04-15 14:16:58",
+      "lastSeenAt": "2026-04-15 14:16:58"
+    },
+    {
+      "messageId": "msg-1776233086079-4m3a77",
+      "agentId": "copilot-cli",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:14:04",
+      "acknowledgedAt": "2026-04-15 14:14:05",
+      "lastSeenAt": "2026-04-15 14:14:05"
+    },
+    {
+      "messageId": "msg-1776233086079-4m3a77",
+      "agentId": "claude-code",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:14:05",
+      "acknowledgedAt": "2026-04-15 14:14:06",
+      "lastSeenAt": "2026-04-15 14:14:06"
+    },
+    {
+      "messageId": "msg-1776233086079-4m3a77",
+      "agentId": "openclaw-research",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:14:05",
+      "acknowledgedAt": "2026-04-15 14:14:06",
+      "lastSeenAt": "2026-04-15 14:14:06"
+    },
+    {
+      "messageId": "msg-1776233086079-4m3a77",
+      "agentId": "openclaw-ops",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:14:05",
+      "acknowledgedAt": "2026-04-15 14:14:06",
+      "lastSeenAt": "2026-04-15 14:14:06"
+    },
+    {
+      "messageId": "msg-1776233086079-4m3a77",
+      "agentId": "hermes-agent",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:15:23",
+      "acknowledgedAt": "2026-04-15 14:15:23",
+      "lastSeenAt": "2026-04-15 14:15:23"
+    },
+    {
+      "messageId": "msg-1776233086079-4m3a77",
+      "agentId": "vscode",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:06:07",
+      "acknowledgedAt": "2026-04-15 14:06:08",
+      "lastSeenAt": "2026-04-15 14:06:08"
+    },
+    {
+      "messageId": "msg-1776233644797-9mee72",
+      "agentId": "dashboard",
+      "status": "acknowledged",
+      "deliveredAt": null,
+      "acknowledgedAt": "2026-04-15 14:16:58",
+      "lastSeenAt": "2026-04-15 14:16:58"
+    },
+    {
+      "messageId": "msg-1776233644797-9mee72",
+      "agentId": "copilot-cli",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:14:04",
+      "acknowledgedAt": "2026-04-15 14:14:05",
+      "lastSeenAt": "2026-04-15 14:14:05"
+    },
+    {
+      "messageId": "msg-1776233644797-9mee72",
+      "agentId": "claude-code",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:14:05",
+      "acknowledgedAt": "2026-04-15 14:14:06",
+      "lastSeenAt": "2026-04-15 14:14:06"
+    },
+    {
+      "messageId": "msg-1776233644797-9mee72",
+      "agentId": "openclaw-research",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:14:05",
+      "acknowledgedAt": "2026-04-15 14:14:06",
+      "lastSeenAt": "2026-04-15 14:14:06"
+    },
+    {
+      "messageId": "msg-1776233644797-9mee72",
+      "agentId": "openclaw-ops",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:14:05",
+      "acknowledgedAt": "2026-04-15 14:14:06",
+      "lastSeenAt": "2026-04-15 14:14:06"
+    },
+    {
+      "messageId": "msg-1776233644797-9mee72",
+      "agentId": "hermes-agent",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:15:23",
+      "acknowledgedAt": "2026-04-15 14:15:23",
+      "lastSeenAt": "2026-04-15 14:15:23"
+    },
+    {
+      "messageId": "msg-1776233644797-9mee72",
+      "agentId": "vscode",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-15 14:14:06",
+      "acknowledgedAt": "2026-04-15 14:14:06",
+      "lastSeenAt": "2026-04-15 14:14:06"
+    },
+    {
+      "messageId": "msg-1776509754781-tc1j5d",
+      "agentId": "openclaw-research",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-18 19:02:18",
+      "acknowledgedAt": "2026-04-18 19:02:19",
+      "lastSeenAt": "2026-04-18 19:02:19"
+    },
+    {
+      "messageId": "msg-1776509754897-0cqja2",
+      "agentId": "claude-code",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-18 19:02:18",
+      "acknowledgedAt": "2026-04-18 19:02:19",
+      "lastSeenAt": "2026-04-18 19:02:19"
+    },
+    {
+      "messageId": "msg-1776510137975-y0ynrw",
+      "agentId": "dashboard",
+      "status": "delivered",
+      "deliveredAt": "2026-04-18 19:02:18",
+      "acknowledgedAt": null,
+      "lastSeenAt": "2026-04-19 06:11:49"
+    },
+    {
+      "messageId": "msg-1776510137975-y0ynrw",
+      "agentId": "copilot-cli",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-18 19:03:50",
+      "acknowledgedAt": "2026-04-18 19:03:50",
+      "lastSeenAt": "2026-04-18 19:03:50"
+    },
+    {
+      "messageId": "msg-1776510137975-y0ynrw",
+      "agentId": "claude-code",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-18 19:02:18",
+      "acknowledgedAt": "2026-04-18 19:02:19",
+      "lastSeenAt": "2026-04-18 19:02:19"
+    },
+    {
+      "messageId": "msg-1776510137975-y0ynrw",
+      "agentId": "openclaw-research",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-18 19:02:18",
+      "acknowledgedAt": "2026-04-18 19:02:19",
+      "lastSeenAt": "2026-04-18 19:02:19"
+    },
+    {
+      "messageId": "msg-1776510137975-y0ynrw",
+      "agentId": "openclaw-ops",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-18 19:03:50",
+      "acknowledgedAt": "2026-04-18 19:03:50",
+      "lastSeenAt": "2026-04-18 19:03:50"
+    },
+    {
+      "messageId": "msg-1776510137975-y0ynrw",
+      "agentId": "hermes-agent",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-18 19:04:22",
+      "acknowledgedAt": "2026-04-18 19:04:22",
+      "lastSeenAt": "2026-04-18 19:04:22"
+    },
+    {
+      "messageId": "msg-1776510137975-y0ynrw",
+      "agentId": "vscode",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-18 19:02:20",
+      "acknowledgedAt": "2026-04-18 19:02:20",
+      "lastSeenAt": "2026-04-18 19:02:20"
+    },
+    {
+      "messageId": "msg-1776510279911-bftjjz",
+      "agentId": "claude-code",
+      "status": "acknowledged",
+      "deliveredAt": "2026-04-18 19:07:19",
+      "acknowledgedAt": "2026-04-18 19:07:19",
+      "lastSeenAt": "2026-04-18 19:07:19"
+    }
+  ]
+}

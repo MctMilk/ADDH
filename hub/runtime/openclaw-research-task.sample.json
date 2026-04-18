@@ -1,0 +1,32 @@
+{
+  "messageId": "msg-openclaw-research-001",
+  "timestamp": "2026-04-13T21:55:00+08:00",
+  "source": "hub",
+  "target": "openclaw-research",
+  "messageType": "task-dispatch",
+  "stage": "design",
+  "taskId": "task-research-001",
+  "priority": "P1",
+  "payload": {
+    "taskType": "research-request",
+    "title": "收集首页搜索交互方案参考",
+    "goal": "为首页搜索功能收集可复用的交互案例、技术思路和潜在风险。",
+    "deliverables": [
+      "交互方案摘要",
+      "可借鉴来源列表",
+      "实现风险提醒"
+    ],
+    "constraints": [
+      "优先中文可读资料",
+      "结论要便于非技术负责人理解"
+    ],
+    "referenceMaterials": [
+      "library://品牌官网改版/参考资料/homepage-wireframe.pdf"
+    ]
+  },
+  "audit": {
+    "requiresApproval": false,
+    "reviewGate": "G1 方案设计",
+    "humanReadableSummary": "请 OpenClaw Research 补充研究输入，为后续设计和执行提供依据。"
+  }
+}

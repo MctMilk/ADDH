@@ -1,0 +1,140 @@
+{
+  "agents": [
+    {
+      "id": "copilot-cli",
+      "displayName": "CoC 🤖（Copilot CLI）",
+      "aliases": ["coc", "CoC", "COC"],
+      "role": "orchestrator",
+      "environment": "local",
+      "transport": "cli",
+      "authority": [
+        "task-planning",
+        "architecture",
+        "review",
+        "qa-gate",
+        "dashboard-state-update"
+      ],
+      "accepts": [
+        "task-intake",
+        "design-review",
+        "quality-gate-review"
+      ],
+      "produces": [
+        "task-breakdown",
+        "architecture-decision",
+        "review-result",
+        "release-recommendation"
+      ]
+    },
+    {
+      "id": "claude-code",
+      "displayName": "ClC 🐘（Claude Code）",
+      "aliases": ["clc", "ClC", "CLC"],
+      "role": "implementation-worker",
+      "environment": "local",
+      "transport": "cli",
+      "authority": [
+        "code-implementation",
+        "refactor",
+        "bug-fix",
+        "local-debug"
+      ],
+      "accepts": [
+        "implementation-task",
+        "fix-request"
+      ],
+      "produces": [
+        "code-change",
+        "debug-note",
+        "implementation-status"
+      ]
+    },
+    {
+      "id": "openclaw-research",
+      "displayName": "绝味 🦞（OpenClaw Research）",
+      "aliases": ["绝味"],
+      "role": "research-worker",
+      "environment": "cloud",
+      "transport": "http-or-gateway",
+      "authority": [
+        "research",
+        "document-processing",
+        "structured-extraction"
+      ],
+      "accepts": [
+        "research-request",
+        "document-analysis-request"
+      ],
+      "produces": [
+        "research-brief",
+        "source-digest",
+        "structured-report"
+      ]
+    },
+    {
+      "id": "openclaw-ops",
+      "displayName": "云吞 🦐（OpenClaw Ops）",
+      "aliases": ["云吞"],
+      "role": "async-worker",
+      "environment": "cloud",
+      "transport": "http-or-gateway",
+      "authority": [
+        "batch-processing",
+        "async-operations",
+        "long-running-task"
+      ],
+      "accepts": [
+        "batch-job",
+        "async-task"
+      ],
+      "produces": [
+        "job-status",
+        "job-output",
+        "completion-event"
+      ]
+    },
+    {
+      "id": "hermes-agent",
+      "displayName": "黑马 🐎（Hermes Agent）",
+      "aliases": ["黑马"],
+      "role": "workflow-worker",
+      "environment": "cloud",
+      "transport": "http-or-gateway",
+      "authority": [
+        "workflow-orchestration",
+        "async-callback",
+        "multi-step-execution"
+      ],
+      "accepts": [
+        "workflow-request",
+        "follow-up-task"
+      ],
+      "produces": [
+        "workflow-status",
+        "workflow-output",
+        "callback-event"
+      ]
+    },
+    {
+      "id": "vscode",
+      "displayName": "vsc 💻（VS Code）",
+      "aliases": ["vsc", "VSC", "VsC"],
+      "role": "human-interface",
+      "environment": "local",
+      "transport": "ide",
+      "authority": [
+        "manual-inspection",
+        "manual-edit",
+        "human-approval-support"
+      ],
+      "accepts": [
+        "review-context",
+        "inspection-request"
+      ],
+      "produces": [
+        "human-edit",
+        "inspection-note"
+      ]
+    }
+  ]
+}

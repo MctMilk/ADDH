@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currency Converter · AI Dev HQ</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    }
+
+    .header {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      color: #f0f6fc;
+    }
+    .header p {
+      font-size: 12px;
+      color: #8b949e;
+      margin-top: 4px;
+      letter-spacing: .3px;
+    }
+
+    /* ── 汇率状态栏 ── */
+    .rate-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      font-size: 13px;
+    }
+    .rate-info { color: #8b949e; }
+    .rate-info strong { color: #58a6ff; }
+    .rate-date { font-size: 11px; color: #6e7681; }
+
+    /* ── 更新按钮 ── */
+    .btn-refresh {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+      white-space: nowrap;
+    }
+    .btn-refresh:hover:not(:disabled) {
+      background: #30363d;
+      border-color: #8b949e;
+    }
+    .btn-refresh:disabled { opacity: .5; cursor: wait; }
+    .btn-refresh .icon { font-size: 14px; }
+    .btn-refresh.spinning .icon { animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── 输入区 ── */
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      margin-bottom: 12px;
+    }
+    .field { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 11px; color: #8b949e; text-transform: uppercase; letter-spacing: .6px; }
+
+    input[type="number"], select {
+      width: 100%;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      color: #f0f6fc;
+      font-size: 16px;
+      padding: 10px 13px;
+      outline: none;
+      transition: border-color .15s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    input[type="number"]:focus, select:focus {
+      border-color: #58a6ff;
+      box-shadow: 0 0 0 3px rgba(88,166,255,.15);
+    }
+    input[type="number"]::-webkit-inner-spin-button { display: none; }
+
+    /* ── 交换按钮 ── */
+    .swap-btn {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #8b949e;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s, color .15s;
+      margin-bottom: 2px;
+      flex-shrink: 0;
+    }
+    .swap-btn:hover { background: #30363d; color: #f0f6fc; }
+
+    /* ── 结果区 ── */
+    .result-box {
+      background: linear-gradient(135deg, #0d2847 0%, #0d1117 100%);
+      border: 1px solid #1f4068;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 20px 0;
+      text-align: center;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .result-amount {
+      font-size: 36px;
+      font-weight: 700;
+      color: #58a6ff;
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+    .result-label {
+      font-size: 13px;
+      color: #8b949e;
+    }
+    .result-rate {
+      font-size: 12px;
+      color: #6e7681;
+      margin-top: 4px;
+    }
+    .result-error { color: #f85149; font-size: 14px; }
+
+    /* ── 底部说明 ── */
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 11px;
+      color: #6e7681;
+      line-height: 1.6;
+    }
+    .footer a { color: #58a6ff; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    /* ── 状态指示点 ── */
+    .dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .dot.ok   { background: #3fb950; }
+    .dot.err  { background: #f85149; }
+    .dot.idle { background: #8b949e; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <h1>💱 Currency Converter</h1>
+    <p>AI Dev HQ · Rates by ExchangeRate-API (open.er-api.com)</p>
+  </div>
+
+  <!-- 汇率状态栏 -->
+  <div class="rate-bar">
+    <span class="rate-info" id="rate-status">
+      <span class="dot idle" id="status-dot"></span>
+      <span id="status-text">点击"更新汇率"获取实时数据</span>
+    </span>
+    <button class="btn-refresh" id="btn-refresh" onclick="fetchRates()">
+      <span class="icon" id="refresh-icon">⟳</span>
+      <span>更新汇率</span>
+    </button>
+  </div>
+
+  <!-- 金额 + 来源货币 -->
+  <div class="row">
+    <div class="field">
+      <label>金额</label>
+      <input type="number" id="amount" value="1" min="0" step="any" oninput="convert()" />
+    </div>
+    <div class="field">
+      <label>来源货币</label>
+      <select id="from-currency" onchange="onCurrencyChange()"></select>
+    </div>
+  </div>
+
+  <!-- 交换 + 目标货币 -->
+  <div class="row">
+    <div class="field" style="max-width:calc(100% - 110px - 10px)"></div><!-- spacer -->
+    <button class="swap-btn" title="交换货币" onclick="swapCurrencies()">⇄</button>
+    <div class="field">
+      <label>目标货币</label>
+      <select id="to-currency" onchange="convert()"></select>
+    </div>
+  </div>
+
+  <!-- 结果 -->
+  <div class="result-box" id="result-box">
+    <div class="result-amount" id="result-amount">—</div>
+    <div class="result-label" id="result-label">请先更新汇率</div>
+    <div class="result-rate" id="result-rate"></div>
+  </div>
+
+  <div class="footer">
+    汇率数据来源：<a href="https://www.exchangerate-api.com" target="_blank">ExchangeRate-API</a>（open.er-api.com） ·
+    工作日每日更新 · 仅供参考，不作为金融建议<br>
+    Built by Claude Code · Research by 绝味小龙虾 🦞 · <a href="../../dashboard/index.html">← HQ Dashboard</a>
+  </div>
+</div>
+
+<script>
+// ── 支持货币列表 ────────────────────────────────────────────────────
+const CURRENCIES = [
+  { code: 'USD', name: '美元 · US Dollar',        flag: '🇺🇸' },
+  { code: 'CNY', name: '人民币 · Chinese Yuan',    flag: '🇨🇳' },
+  { code: 'EUR', name: '欧元 · Euro',              flag: '🇪🇺' },
+  { code: 'JPY', name: '日元 · Japanese Yen',      flag: '🇯🇵' },
+  { code: 'GBP', name: '英镑 · British Pound',     flag: '🇬🇧' },
+  { code: 'HKD', name: '港元 · Hong Kong Dollar',  flag: '🇭🇰' },
+  { code: 'KRW', name: '韩元 · Korean Won',         flag: '🇰🇷' },
+  { code: 'SGD', name: '新币 · Singapore Dollar',  flag: '🇸🇬' },
+  { code: 'AUD', name: '澳元 · Australian Dollar', flag: '🇦🇺' },
+  { code: 'CAD', name: '加元 · Canadian Dollar',   flag: '🇨🇦' },
+  { code: 'CHF', name: '瑞郎 · Swiss Franc',        flag: '🇨🇭' },
+  { code: 'THB', name: '泰铢 · Thai Baht',          flag: '🇹🇭' },
+  { code: 'MYR', name: '林吉特 · Malaysian Ringgit',flag: '🇲🇾' },
+  { code: 'INR', name: '印度卢比 · Indian Rupee',   flag: '🇮🇳' },
+  { code: 'TWD', name: '台币 · Taiwan Dollar',      flag: '🇹🇼' },
+];
+
+// ── 状态 ────────────────────────────────────────────────────────────
+let ratesCache = {};   // { BASE: { CODE: rate, ... }, ... }
+let rateDate   = '';
+let lastBase   = '';
+
+// ── 初始化下拉框 ────────────────────────────────────────────────────
+function initSelects() {
+  const from = document.getElementById('from-currency');
+  const to   = document.getElementById('to-currency');
+  CURRENCIES.forEach(c => {
+    const opt = (sel, selected) => {
+      const o = document.createElement('option');
+      o.value = c.code;
+      o.textContent = `${c.flag} ${c.code}  ${c.name}`;
+      if (selected) o.selected = true;
+      sel.appendChild(o);
+    };
+    opt(from, c.code === 'USD');
+    opt(to,   c.code === 'CNY');
+  });
+}
+
+// ── 获取汇率（点击"更新汇率"触发）────────────────────────────────
+async function fetchRates() {
+  const btn  = document.getElementById('btn-refresh');
+  const icon = document.getElementById('refresh-icon');
+  const dot  = document.getElementById('status-dot');
+  const txt  = document.getElementById('status-text');
+
+  btn.disabled = true;
+  icon.parentElement.classList.add('spinning');
+  dot.className  = 'dot idle';
+  txt.textContent = '正在获取最新汇率…';
+
+  const base = document.getElementById('from-currency').value;
+  const url  = `https://open.er-api.com/v6/latest/${base}`;
+
+  try {
+    const res  = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (data.result !== 'success') throw new Error(data['error-type'] || 'API error');
+
+    // 存入缓存
+    ratesCache[base] = { [base]: 1, ...data.rates };
+    // time_last_update_utc → 只取日期部分
+    rateDate = data.time_last_update_utc
+      ? data.time_last_update_utc.slice(5, 16)   // e.g. "13 Apr 2026"
+      : new Date().toLocaleDateString('zh-CN');
+    lastBase = base;
+
+    dot.className  = 'dot ok';
+    txt.textContent = `汇率已更新 · 数据日期 ${rateDate}`;
+    convert();
+  } catch (e) {
+    dot.className  = 'dot err';
+    txt.textContent = `获取失败：${e.message}`;
+    showError(`无法获取汇率，请检查网络后重试`);
+  } finally {
+    btn.disabled = false;
+    icon.parentElement.classList.remove('spinning');
+  }
+}
+
+// ── 来源货币切换时，若缓存里没有该base则清空结果并提示 ────────────
+function onCurrencyChange() {
+  const base = document.getElementById('from-currency').value;
+  if (base !== lastBase) {
+    // 缓存失效，需要重新获取
+    setStatus('idle', '来源货币已更改，请点击"更新汇率"');
+    clearResult();
+  } else {
+    convert();
+  }
+}
+
+// ── 换算 ────────────────────────────────────────────────────────────
+function convert() {
+  const base   = document.getElementById('from-currency').value;
+  const target = document.getElementById('to-currency').value;
+  const amount = parseFloat(document.getElementById('amount').value);
+
+  if (isNaN(amount) || amount < 0) { clearResult(); return; }
+  if (!ratesCache[base]) return; // 还没有数据
+
+  const rate   = ratesCache[base][target];
+  if (!rate)   { showError(`暂无 ${target} 汇率数据`); return; }
+
+  const result = amount * rate;
+  const fmt    = n => n.toLocaleString('zh-CN', { maximumFractionDigits: 4 });
+
+  document.getElementById('result-amount').textContent = fmt(result);
+  document.getElementById('result-amount').style.color = '#58a6ff';
+  document.getElementById('result-label').textContent  =
+    `${fmt(amount)} ${base} = ${fmt(result)} ${target}`;
+  document.getElementById('result-rate').textContent   =
+    `1 ${base} = ${fmt(rate)} ${target}  ·  1 ${target} = ${fmt(1/rate)} ${base}`;
+}
+
+// ── 货币互换 ────────────────────────────────────────────────────────
+function swapCurrencies() {
+  const from = document.getElementById('from-currency');
+  const to   = document.getElementById('to-currency');
+  [from.value, to.value] = [to.value, from.value];
+  onCurrencyChange();
+}
+
+// ── 辅助 ────────────────────────────────────────────────────────────
+function setStatus(type, msg) {
+  document.getElementById('status-dot').className = `dot ${type}`;
+  document.getElementById('status-text').textContent = msg;
+}
+function clearResult() {
+  document.getElementById('result-amount').textContent = '—';
+  document.getElementById('result-amount').style.color = '#58a6ff';
+  document.getElementById('result-label').textContent  = '请先更新汇率';
+  document.getElementById('result-rate').textContent   = '';
+}
+function showError(msg) {
+  document.getElementById('result-amount').textContent = '⚠';
+  document.getElementById('result-amount').style.color = '#f85149';
+  document.getElementById('result-label').textContent  = msg;
+  document.getElementById('result-rate').textContent   = '';
+}
+
+// ── 启动 ────────────────────────────────────────────────────────────
+initSelects();
+</script>
+</body>
+</html>

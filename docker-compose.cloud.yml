@@ -1,0 +1,28 @@
+services:
+  addh-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: addh-dashboard
+    restart: unless-stopped
+    environment:
+      HQ_DASHBOARD_HOST: 0.0.0.0
+      HQ_DASHBOARD_PORT: ${HQ_DASHBOARD_PORT:-8848}
+      HQ_BACKUP_ENABLED: ${HQ_BACKUP_ENABLED:-true}
+      HQ_BACKUP_DIR: ${HQ_BACKUP_DIR:-/app/hub/_backups}
+      HQ_BACKUP_RETENTION: ${HQ_BACKUP_RETENTION:-288}
+      HQ_BACKUP_REMOTE_HOST: ${HQ_BACKUP_REMOTE_HOST:-}
+      HQ_BACKUP_REMOTE_USER: ${HQ_BACKUP_REMOTE_USER:-}
+      HQ_BACKUP_REMOTE_PORT: ${HQ_BACKUP_REMOTE_PORT:-22}
+      HQ_BACKUP_REMOTE_DIR: ${HQ_BACKUP_REMOTE_DIR:-/opt/addh-backups/hub}
+      HQ_BACKUP_SSH_KEY: ${HQ_BACKUP_SSH_KEY:-}
+      HQ_CONTROL_BASE_URL: ${HQ_CONTROL_BASE_URL:-}
+      HQ_MAILBOX_URL: ${HQ_MAILBOX_URL:-}
+    ports:
+      - "${HQ_DASHBOARD_PORT:-8848}:${HQ_DASHBOARD_PORT:-8848}"
+    volumes:
+      - ./dashboard:/app/dashboard
+      - ./hub:/app/hub
+      - ./library:/app/library
+      - ./README.md:/app/README.md:ro
+      - ./secrets:/run/addh-secrets:ro

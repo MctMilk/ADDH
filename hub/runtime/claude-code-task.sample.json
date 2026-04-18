@@ -1,0 +1,34 @@
+{
+  "messageId": "msg-claude-001",
+  "timestamp": "2026-04-13T21:40:00+08:00",
+  "source": "hub",
+  "target": "claude-code",
+  "messageType": "task-dispatch",
+  "stage": "execution",
+  "taskId": "task-demo-001",
+  "priority": "P1",
+  "payload": {
+    "taskType": "implementation-task",
+    "title": "实现首页搜索筛选功能",
+    "goal": "在不影响现有页面结构的前提下，为首页增加关键词筛选能力。",
+    "workingDirectory": "C:\\Users\\Milk\\your-project",
+    "acceptanceCriteria": [
+      "可以输入关键词并看到筛选结果",
+      "不破坏现有列表展示",
+      "保留现有页面风格"
+    ],
+    "constraints": [
+      "不要改动无关模块",
+      "优先复用现有组件",
+      "需要给出变更摘要"
+    ],
+    "referenceMaterials": [
+      "library://品牌官网改版/参考资料/homepage-wireframe.pdf"
+    ]
+  },
+  "audit": {
+    "requiresApproval": false,
+    "reviewGate": "G2 执行开发",
+    "humanReadableSummary": "请 Claude Code 在指定项目目录实现一个明确的功能改动，并返回结构化结果。"
+  }
+}

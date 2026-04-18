@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 开发部指挥部</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-main">
+      <h1 id="title" class="hero-title"></h1>
+      <p id="subtitle" class="subtitle"></p>
+      <div class="goal-banner" aria-label="当前系统重点">
+        <div class="goal-marquee">
+          <div id="goalTicker" class="goal-track"></div>
+        </div>
+      </div>
+      <div id="tickerPreview" class="ticker-preview" hidden></div>
+      <div class="hero-actions">
+        <span id="ownerChip" class="hero-tag"></span>
+        <span id="mailboxChip" class="hero-tag">离线消息：0</span>
+        <a class="hero-link" href="logs.html">查看日志看板</a>
+        <a class="hero-link" href="..\library\index.html">打开资料库</a>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-card">
+        <span>总体状态</span>
+        <strong id="overallHealth"></strong>
+      </div>
+      <div class="meta-card">
+        <span>运行模式</span>
+        <strong id="operatingMode"></strong>
+      </div>
+      <div class="meta-card">
+        <span>最后更新</span>
+        <strong id="lastUpdated"></strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" id="overviewPanel">
+      <div class="panel-head">
+        <h2>项目总览</h2>
+        <p>你只需要看结果，不需要看代码。</p>
+      </div>
+      <div id="overviewCards" class="metric-grid"></div>
+    </section>
+
+    <section class="panel" id="milestonesPanel">
+      <div class="panel-head">
+        <h2>里程碑进度</h2>
+        <p>系统现在做到哪里了。</p>
+      </div>
+      <div id="milestones" class="stack"></div>
+    </section>
+
+    <section class="panel" id="approvalsPanel">
+      <div class="panel-head">
+        <h2>待审批</h2>
+        <p>这里只放必须由你决定的事情。</p>
+      </div>
+      <div id="approvals" class="stack"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>待补全环节</h2>
+        <p>P0 最急，P3 最后收尾。</p>
+      </div>
+      <div id="priorityRoadmap" class="stack"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>风险与阻塞</h2>
+        <p>为什么系统现在不能更快往前走。</p>
+      </div>
+      <div id="risks" class="stack"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>离线消息</h2>
+          <p>启动补收，在线后每 5 分钟轮询一次。</p>
+        </div>
+        <div class="panel-head-actions">
+          <button id="openPassportInVscode" type="button" class="quick-action-button">在 VS Code 中查看通关文牒</button>
+          <button id="ensureMailboxWatchers" type="button" class="quick-action-button">启动 Agent 自动签收</button>
+        </div>
+      </div>
+      <div id="mailboxActionsFeedback" class="quick-action-feedback" hidden></div>
+      <div id="mailboxSummary" class="mailbox-summary"></div>
+      <div id="mailboxMessages" class="stack"></div>
+    </section>
+
+    <section class="panel wide" id="workflowPanel">
+      <details class="flow-shell">
+        <summary class="flow-summary">
+          <div>
+            <strong>任务详细流程图</strong>
+            <span>需要时再展开，不打扰主看板。</span>
+          </div>
+          <span class="flow-toggle">展开 / 收起</span>
+        </summary>
+        <div id="workflowFlow" class="workflow-grid"></div>
+      </details>
+    </section>
+
+    <section class="panel wide" id="agentsPanel">
+      <div class="panel-head">
+        <h2>智能体状态</h2>
+        <p>谁在干什么，一眼能看懂。</p>
+      </div>
+      <div id="agents" class="agent-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>本轮交付</h2>
+        <p>这一轮已经交出哪些成果。</p>
+      </div>
+      <div id="deliveries" class="stack"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>最近动态</h2>
+        <p>用自然语言回顾系统动作。</p>
+      </div>
+      <ol id="timeline" class="timeline"></ol>
+    </section>
+  </main>
+
+  <div id="sessionBackdrop" class="session-backdrop" hidden></div>
+  <aside id="sessionDrawer" class="session-drawer" hidden>
+    <div class="session-drawer-head">
+      <div>
+        <span class="session-kicker">上下文会话</span>
+        <h2 id="sessionTitle">处理项</h2>
+      </div>
+      <button id="sessionClose" type="button" class="session-close" aria-label="关闭会话">×</button>
+    </div>
+    <div id="sessionSource" class="session-source"></div>
+    <div id="sessionTranscript" class="session-transcript"></div>
+    <div class="session-prompts">
+      <button id="sessionDiscuss" type="button" class="session-prompt-button">讨论方案</button>
+      <button id="sessionAct" type="button" class="session-prompt-button">启动处置</button>
+      <button id="sessionCopy" type="button" class="session-prompt-button">复制当前输入</button>
+      <button id="sessionSend" type="button" class="session-prompt-button session-prompt-button-primary">发送给 CoC</button>
+    </div>
+    <textarea id="sessionPrompt" class="session-prompt" spellcheck="false"></textarea>
+    <div class="session-actions-head">
+      <strong>可执行动作</strong>
+      <span>可以直接落地，或先复制提示词给 CoC</span>
+    </div>
+    <div id="sessionActions" class="session-actions"></div>
+    <div id="sessionFeedback" class="session-feedback" hidden></div>
+  </aside>
+
+  <script src="../hub/audit-log.js"></script>
+  <script src="../hub/state.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

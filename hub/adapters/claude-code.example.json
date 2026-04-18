@@ -1,0 +1,28 @@
+{
+  "agentId": "claude-code",
+  "enabled": false,
+  "transport": "local-cli",
+  "command": "claude",
+  "workingDirectory": "C:\\Users\\Milk",
+  "dispatchMode": "hub-envelope",
+  "inputEnvelopePath": "C:\\Users\\Milk\\ai-dev-hq\\hub\\runtime\\claude-code-task.sample.json",
+  "outputEnvelopePath": "C:\\Users\\Milk\\ai-dev-hq\\hub\\runtime\\claude-code-result.sample.json",
+  "expectedTaskTypes": [
+    "implementation-task",
+    "fix-request",
+    "refactor-request"
+  ],
+  "requiredReturnFields": [
+    "taskId",
+    "stage",
+    "summary",
+    "changedAssets",
+    "openRisks",
+    "needsApproval",
+    "nextSuggestedStage"
+  ],
+  "notes": [
+    "If the actual Claude Code executable is not `claude`, replace the command field.",
+    "This adapter is intentionally transport-agnostic until the exact local launch command is confirmed."
+  ]
+}

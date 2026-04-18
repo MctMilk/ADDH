@@ -1,0 +1,39 @@
+{
+  "stageContracts": [
+    {
+      "stage": "intake",
+      "requiredFields": ["taskId", "title", "goal", "priority", "acceptanceCriteria", "owner"],
+      "selfCheck": "目标是否清楚、验收是否可判断",
+      "nextStageReviewer": "copilot-cli",
+      "independentGate": "G0 任务入口"
+    },
+    {
+      "stage": "design",
+      "requiredFields": ["taskId", "architectureDecision", "constraints", "riskNotes", "selectedAgents"],
+      "selfCheck": "方案是否满足目标、是否能分发",
+      "nextStageReviewer": "claude-code",
+      "independentGate": "G1 方案设计"
+    },
+    {
+      "stage": "execution",
+      "requiredFields": ["taskId", "workSummary", "changedAssets", "openRisks", "testIntent"],
+      "selfCheck": "实现是否覆盖范围、是否可验证",
+      "nextStageReviewer": "copilot-cli",
+      "independentGate": "G2 执行开发"
+    },
+    {
+      "stage": "validation",
+      "requiredFields": ["taskId", "validationSummary", "failedChecks", "releaseRecommendation"],
+      "selfCheck": "关键路径是否验证",
+      "nextStageReviewer": "copilot-cli",
+      "independentGate": "G3 验证测试"
+    },
+    {
+      "stage": "release",
+      "requiredFields": ["taskId", "releaseNote", "rollbackPlan", "approvalRequired"],
+      "selfCheck": "是否可回滚、是否准备好审批",
+      "nextStageReviewer": "human-owner",
+      "independentGate": "G4 发布准备"
+    }
+  ]
+}

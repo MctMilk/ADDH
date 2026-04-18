@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资料库</title>
+  <link rel="stylesheet" href="..\dashboard\styles.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-main">
+      <p class="eyebrow">资料投喂中心</p>
+      <h1>资料库</h1>
+      <p class="subtitle">你只要上传文件并填项目与用途，我会按项目、文件类型、使用目的整理。资料默认保存在当前浏览器的本地资料库中。</p>
+      <div class="hero-actions">
+        <a class="hero-link" href="..\dashboard\index.html">返回主驾驶舱</a>
+        <button id="exportCatalog" class="hero-link hero-link-button" type="button">导出资料目录</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout library-layout">
+    <section class="panel wide">
+      <div class="panel-head">
+        <h2>上传资料</h2>
+        <p>只管上传，分类交给这套体系。</p>
+      </div>
+      <form id="uploadForm" class="library-form">
+        <label>
+          <span>所属项目</span>
+          <input id="projectInput" type="text" placeholder="例如：品牌官网改版">
+        </label>
+        <label>
+          <span>使用目的</span>
+          <input id="purposeInput" type="text" placeholder="例如：参考资料 / 数据集 / 需求附件">
+        </label>
+        <label class="wide-field">
+          <span>备注</span>
+          <input id="notesInput" type="text" placeholder="可选：补充说明这批文件怎么用">
+        </label>
+        <label class="wide-field">
+          <span>选择文件</span>
+          <input id="filesInput" type="file" multiple>
+        </label>
+        <div class="form-actions">
+          <button class="primary-button" type="submit">上传到资料库</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel wide">
+      <div class="panel-head">
+        <h2>资料概览</h2>
+        <p>你关心的是有多少资料、属于哪个项目、能不能快速找到。</p>
+      </div>
+      <div id="libraryMetrics" class="metric-grid"></div>
+    </section>
+
+    <section class="panel wide">
+      <div class="panel-head">
+        <h2>筛选资料</h2>
+        <p>按项目、类型、用途筛就能很快定位。</p>
+      </div>
+      <div class="filter-grid">
+        <label>
+          <span>项目</span>
+          <select id="filterProject"></select>
+        </label>
+        <label>
+          <span>文件类型</span>
+          <select id="filterType"></select>
+        </label>
+        <label>
+          <span>使用目的</span>
+          <select id="filterPurpose"></select>
+        </label>
+        <label class="search-wide">
+          <span>关键词</span>
+          <input id="filterLibrarySearch" type="search" placeholder="按文件名、备注或项目搜索">
+        </label>
+      </div>
+    </section>
+
+    <section class="panel wide">
+      <div class="panel-head">
+        <h2>资料列表</h2>
+        <p>可以下载原文件，也可以删除旧资料。</p>
+      </div>
+      <div id="libraryList" class="library-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

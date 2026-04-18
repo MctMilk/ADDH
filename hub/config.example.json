@@ -1,0 +1,59 @@
+{
+  "hub": {
+    "workspaceRoot": "C:\\Users\\Milk\\ai-dev-hq",
+    "stateFile": "C:\\Users\\Milk\\ai-dev-hq\\hub\\state.js",
+    "agentRegistry": "C:\\Users\\Milk\\ai-dev-hq\\hub\\agents.json",
+    "taskSchema": "C:\\Users\\Milk\\ai-dev-hq\\hub\\task-schema.json",
+    "reviewFlow": "C:\\Users\\Milk\\ai-dev-hq\\playbooks\\review-flow.md"
+  },
+  "routingPolicy": {
+    "preferredCloudTransport": "direct-http",
+    "fallbackTransport": "feishu-notify-only",
+    "allowAgentToAgentDirectChat": false,
+    "requireHubAuditTrail": true
+  },
+  "agents": {
+    "copilot-cli": {
+      "enabled": true,
+      "type": "local-cli",
+      "command": "copilot",
+      "workingDirectory": "C:\\Users\\Milk"
+    },
+    "claude-code": {
+      "enabled": true,
+      "type": "local-cli",
+      "command": "claude",
+      "workingDirectory": "C:\\Users\\Milk",
+      "adapterConfig": "C:\\Users\\Milk\\ai-dev-hq\\hub\\adapters\\claude-code.example.json",
+      "inputEnvelope": "C:\\Users\\Milk\\ai-dev-hq\\hub\\runtime\\claude-code-task.sample.json",
+      "outputEnvelope": "C:\\Users\\Milk\\ai-dev-hq\\hub\\runtime\\claude-code-result.sample.json"
+    },
+    "openclaw-research": {
+      "enabled": false,
+      "type": "cloud-http",
+      "endpoint": "https://YOUR-OPENCLAW-RESEARCH-ENDPOINT",
+      "authHeader": "Bearer YOUR_TOKEN",
+      "fallback": "feishu"
+    },
+    "openclaw-ops": {
+      "enabled": false,
+      "type": "cloud-http",
+      "endpoint": "https://YOUR-OPENCLAW-OPS-ENDPOINT",
+      "authHeader": "Bearer YOUR_TOKEN",
+      "fallback": "feishu"
+    },
+    "hermes-agent": {
+      "enabled": false,
+      "type": "cloud-http",
+      "endpoint": "https://YOUR-HERMES-ENDPOINT",
+      "authHeader": "Bearer YOUR_TOKEN",
+      "fallback": "feishu"
+    },
+    "feishu": {
+      "enabled": false,
+      "type": "webhook",
+      "webhook": "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_WEBHOOK",
+      "mode": "notification-only"
+    }
+  }
+}

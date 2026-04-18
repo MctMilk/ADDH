@@ -1,0 +1,138 @@
+.library-layout {
+  grid-template-columns: 1fr;
+}
+
+.library-form,
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.library-form label,
+.filter-grid label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.library-form input,
+.filter-grid input,
+.filter-grid select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 12px;
+  background: #fbfcff;
+  color: var(--text);
+}
+
+.wide-field,
+.search-wide {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.secondary-button {
+  background: #eef3ff;
+  color: var(--neutral-text);
+}
+
+.library-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.library-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  background: #fbfcff;
+}
+
+.library-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.library-card h3 {
+  margin: 8px 0 0;
+  font-size: 18px;
+}
+
+.library-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.library-card p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.library-card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.empty-state {
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  text-align: center;
+  color: var(--muted);
+  background: #fbfcff;
+}
+
+.hero-link-button {
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .library-form,
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide-field,
+  .search-wide,
+  .form-actions {
+    grid-column: auto;
+  }
+
+  .library-card-head {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日志看板</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="logs.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-main">
+      <p class="eyebrow">详细日志面板</p>
+      <h1>日志看板</h1>
+      <p class="subtitle">按类别、角色、阶段和关键词筛选。遇到棘手问题时，可以一键导出筛选后的日志给外部支持人员。</p>
+      <div class="hero-actions">
+        <a class="hero-link" href="index.html">返回主驾驶舱</a>
+        <button id="exportLogs" class="hero-link hero-link-button" type="button">导出当前日志</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout logs-layout">
+    <section class="panel wide">
+      <div class="panel-head">
+        <h2>日志摘要</h2>
+        <p>先看数量，再决定是否需要下钻。</p>
+      </div>
+      <div id="logMetrics" class="metric-grid"></div>
+    </section>
+
+    <section class="panel wide">
+      <div class="panel-head">
+        <h2>筛选器</h2>
+        <p>按你看得懂的维度筛选，不需要读代码。</p>
+      </div>
+      <div class="filter-grid">
+        <label>
+          <span>类别</span>
+          <select id="filterCategory"></select>
+        </label>
+        <label>
+          <span>来源角色</span>
+          <select id="filterActor"></select>
+        </label>
+        <label>
+          <span>阶段</span>
+          <select id="filterStage"></select>
+        </label>
+        <label>
+          <span>级别</span>
+          <select id="filterLevel"></select>
+        </label>
+        <label class="search-wide">
+          <span>关键词</span>
+          <input id="filterSearch" type="search" placeholder="输入任务、摘要、细节或标签关键词">
+        </label>
+      </div>
+    </section>
+
+    <section class="panel wide">
+      <div class="panel-head">
+        <h2>日志明细</h2>
+        <p>可以滚动查看，也可以先筛选后导出。</p>
+      </div>
+      <div id="logList" class="log-list"></div>
+    </section>
+  </main>
+
+  <script src="../hub/audit-log.js"></script>
+  <script src="logs.js"></script>
+</body>
+</html>

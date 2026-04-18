@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hub Message Envelope",
+  "type": "object",
+  "required": [
+    "messageId",
+    "timestamp",
+    "source",
+    "target",
+    "messageType",
+    "stage",
+    "taskId",
+    "payload"
+  ],
+  "properties": {
+    "messageId": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "target": {
+      "type": "string"
+    },
+    "messageType": {
+      "type": "string",
+      "enum": [
+        "task-intake",
+        "task-dispatch",
+        "status-update",
+        "review-request",
+        "review-result",
+        "approval-request",
+        "approval-result",
+        "delivery-update",
+        "alert"
+      ]
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "intake",
+        "clarification",
+        "design",
+        "execution",
+        "validation",
+        "release",
+        "done",
+        "blocked"
+      ]
+    },
+    "taskId": {
+      "type": "string"
+    },
+    "correlationId": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3"]
+    },
+    "payload": {
+      "type": "object"
+    },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "requiresApproval": {
+          "type": "boolean"
+        },
+        "reviewGate": {
+          "type": "string"
+        },
+        "humanReadableSummary": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
